@@ -183,3 +183,8 @@ details.faq p{margin:0 0 14px;color:var(--muted)}
 .facts{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:.93rem}
 .facts dt{color:var(--gold-dk);font-weight:700}
 .facts dd{margin:0;color:var(--ink)}
+
+.reviews{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.review{margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.review p{margin:0 0 12px;color:var(--ink)}
+.review cite{font-style:normal;font-weight:600;color:var(--gold-dk);font-size:.92rem}
