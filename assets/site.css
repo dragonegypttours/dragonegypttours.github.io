@@ -103,7 +103,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
   .nav.open{display:flex}
   .head-in{position:relative;flex-wrap:wrap}
   .two{grid-template-columns:1fr !important}
-  .hero{min-height:56vh}
+  .hero{min-height:52vh;background-position:70% center}
 }
 
 /* photos */
