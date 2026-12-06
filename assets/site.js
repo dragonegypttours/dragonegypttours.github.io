@@ -7,13 +7,26 @@
     });
   }
 
+  var copiers = document.querySelectorAll('[data-copy]');
+  Array.prototype.forEach.call(copiers, function (el) {
+    el.addEventListener('click', function () {
+      var v = el.getAttribute('data-copy'), old = el.textContent;
+      var done = function () { el.textContent = '已复制微信号 ' + v; setTimeout(function () { el.textContent = old; }, 2200); };
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(v).then(done, done); }
+      else {
+        var ta = document.createElement('textarea'); ta.value = v; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta); done();
+      }
+    });
+  });
+
   var form = document.getElementById('enquiry');
   if (!form) return;
 
   var lang = form.getAttribute('data-lang') || 'en';
   var labels = lang === 'zh'
-    ? { name: '姓名', email: '邮箱', date: '出行日期', people: '人数', service: '想参加的项目', notes: '备注' }
-    : { name: 'Name', email: 'Email', date: 'Date', people: 'People', service: 'Service', notes: 'Notes' };
+    ? { name: '姓名', email: '邮箱', date: '出行日期', people: '人数', service: '想参加的项目', hotel: '酒店', notes: '备注' }
+    : { name: 'Name', email: 'Email', date: 'Date', people: 'People', service: 'Service', hotel: 'Hotel', notes: 'Notes' };
 
   function val(id) {
     var el = document.getElementById(id);
@@ -28,6 +41,8 @@
       labels.people + ': ' + val('people'),
       labels.service + ': ' + val('service')
     ];
+    var hotel = val('hotel');
+    if (hotel) lines.push(labels.hotel + ': ' + hotel);
     var notes = val('message');
     if (notes) lines.push(labels.notes + ': ' + notes);
     return lines.join('\n');
