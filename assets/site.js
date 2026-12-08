@@ -10,6 +10,19 @@
   function ping() {
     try { if (navigator.sendBeacon) { navigator.sendBeacon('/go/wx'); } else { fetch('/go/wx', { method: 'POST', keepalive: true }); } } catch (e) {}
   }
+  function toast(msg) {
+    var t = document.getElementById('copy-toast');
+    if (!t) {
+      t = document.createElement('div');
+      t.id = 'copy-toast';
+      t.style.cssText = 'position:fixed;left:50%;bottom:32px;transform:translateX(-50%);background:rgba(20,20,20,.92);color:#fff;padding:10px 18px;border-radius:999px;font-size:15px;line-height:1.3;z-index:9999;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90vw;text-align:center';
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.style.opacity = '1';
+    clearTimeout(t._h);
+    t._h = setTimeout(function () { t.style.opacity = '0'; }, 2600);
+  }
   function copyText(v, done) {
     if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(v).then(done, done); }
     else {
@@ -24,7 +37,7 @@
       var v = el.getAttribute('data-copy'), old = el.textContent;
       var done = function () { el.textContent = '已复制微信号 ' + v; setTimeout(function () { el.textContent = old; }, 2200); };
       ping();
-      copyText(v, done);
+      copyText(v, function () { done(); toast('已复制，请在微信中添加'); });
     });
   });
 
@@ -42,7 +55,11 @@
     b.textContent = label;
     b.addEventListener('click', function () {
       ping();
-      copyText(v, function () { b.textContent = isZh ? '已复制' : 'Copied'; setTimeout(function () { b.textContent = label; }, 2200); });
+      copyText(v, function () {
+        b.textContent = isZh ? '已复制' : 'Copied';
+        setTimeout(function () { b.textContent = label; }, 2200);
+        toast(isZh ? '已复制，请在微信中添加' : 'Copied. Add me on WeChat: F1108442475');
+      });
     });
     el.parentNode.insertBefore(b, el.nextSibling);
   });
