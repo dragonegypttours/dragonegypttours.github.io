@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>客户评价 | 飞龙 Dragon Egypt Tours</title>
-<meta name="description" content="飞龙 Dragon Egypt Tours 客户评价：参加过吉萨、开罗、亚历山大行程的客人在这里留下真实评价，欢迎您也写下自己的评价。">
+<meta name="description" content="飞龙 Dragon Egypt Tours 评价页：访客在这里给行程打分、写几句感受，欢迎您也写下自己的评价。">
 <link rel="canonical" href="https://dragonegypttours.com/reviews.html">
 <link rel="alternate" hreflang="zh-Hans" href="https://dragonegypttours.com/reviews.html">
 <link rel="alternate" hreflang="en" href="https://dragonegypttours.com/en/reviews.html">
 <link rel="alternate" hreflang="x-default" href="https://dragonegypttours.com/en/">
 <meta property="og:title" content="客户评价 | 飞龙 Dragon Egypt Tours">
-<meta property="og:description" content="参加过行程的客人留下的真实评价，欢迎您也写下自己的评价。">
+<meta property="og:description" content="访客在本页留下的评分和留言，欢迎您也写下自己的评价。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dragonegypttours.com/reviews.html">
 <meta property="og:site_name" content="飞龙">
@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="/assets/site.css?v=3">
 <style>
 .stars{display:flex;gap:4px;align-items:center}
-.stars button{background:none;border:0;padding:0 2px;font-size:2.1rem;line-height:1;cursor:pointer;color:#9a8a63;transition:color .12s}
+.stars button{background:none;border:0;padding:0 2px;font-size:2.1rem;line-height:1;cursor:pointer;color:#d8cdb4;transition:color .12s}
 .stars button.on{color:var(--gold)}
 .stars .txt{margin-left:8px;color:var(--muted);font-size:.9rem}
 .rv-list{display:grid;gap:14px;margin:18px 0 0}
@@ -41,14 +41,14 @@
   </div>
 </header>
 
-<div class="page-hero"><div class="wrap"><h1>客户评价</h1><p>参加过行程的客人可以在这里留下评价，也可以看看别人怎么说。评价由客人自己填写，我们不做修改。</p></div></div>
+<div class="page-hero"><div class="wrap"><h1>客户评价</h1><p>这一页开放给所有访客：您可以给飞龙打分、写几句感受，也可以看看别人怎么说。留言由访客自己填写，我们不做修改。</p></div></div>
 
 <section style="padding-top:26px;padding-bottom:0"><div class="wrap">
   <div class="card" style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;max-width:680px;border:2px solid var(--gold)">
     <img src="/assets/qr-reviews.svg" alt="客户评价页二维码" width="140" height="140" style="width:140px;height:140px;flex:none;background:#fff">
     <div>
       <b style="font-size:1.05rem">请用手机相机扫一扫上面的二维码</b>
-      <p class="hint" style="margin:8px 0 0">扫一扫就能打开这个评价页面，可以直接写下您的评价，也可以看看别的客人怎么说。</p>
+      <p class="hint" style="margin:8px 0 0">扫一扫就能打开这个评价页面，可以直接写下您的评价，也可以看看别的访客怎么说。</p>
     </div>
   </div>
 </div></section>
@@ -84,7 +84,7 @@
     </div>
     <div class="card">
       <h2>关于评价</h2>
-      <p>这里的评价都来自参加过飞龙行程的客人。我们不会删除真实的评价，也不会替客人写评价。</p>
+      <p>这里的评分和留言由访客在本页自行填写，我们不代写，也不改动内容。留言提交后会立即显示，只有内容不合适时我们才会隐藏。</p>
       <p style="margin-top:12px">想先问几个问题？</p>
       <ul class="contact-list">
         <li><div><b>WhatsApp / 电话</b><a href="https://wa.me/201092015849">+20 109 201 5849</a></div></li>
@@ -97,7 +97,7 @@
 </div></section>
 
 <section class="band"><div class="wrap">
-  <h2 style="margin-bottom:4px">客人的评价</h2>
+  <h2 style="margin-bottom:4px">大家留下的评价</h2>
   <p class="hint" style="margin-top:0" id="rv-count"></p>
   <div class="rv-list" id="rv-list"><p class="hint">正在加载…</p></div>
 </div></section>
@@ -181,7 +181,7 @@
   }
   function render(items){
     if (!items.length) {
-      listEl.innerHTML = '<p class="hint">还没有评价。如果您参加过我们的行程，欢迎成为第一位留下评价的客人。</p>';
+      listEl.innerHTML = '<p class="hint">还没有留言。欢迎您成为第一位留下评价的访客。</p>';
       countEl.textContent = '';
       return;
     }
