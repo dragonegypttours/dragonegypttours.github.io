@@ -70,7 +70,8 @@
         </div>
         <div class="field">
           <label for="rv-comment">Your review</label>
-          <textarea id="rv-comment" name="comment" rows="5" maxlength="400" placeholder="How the tour was planned, the guiding, whether the pick-up was on time - write whatever you like." required></textarea>
+          <textarea id="rv-comment" name="comment" rows="5" maxlength="1200" placeholder="How the tour was planned, the guiding, whether the pick-up was on time - write whatever you like." required></textarea>
+          <div class="hint" id="rv-chars" style="margin-top:6px;text-align:right">0 / 1,200</div>
         </div>
         <div class="hp" aria-hidden="true">
           <label for="rv-web">网站</label>
@@ -133,6 +134,21 @@
   var listEl = document.getElementById('rv-list');
   var countEl = document.getElementById('rv-count');
   var btn = document.getElementById('rv-submit');
+  var commentEl = document.getElementById('rv-comment');
+  var charsEl = document.getElementById('rv-chars');
+  var LIMIT = 1200;
+  function updateChars(){
+    var n = commentEl.value.length;
+    if (n >= LIMIT) {
+      charsEl.textContent = n.toLocaleString('en-US') + ' / 1,200 - you have reached the limit, so no more text will be accepted.';
+      charsEl.style.color = '#b3261e';
+    } else {
+      charsEl.textContent = n.toLocaleString('en-US') + ' / 1,200';
+      charsEl.style.color = '';
+    }
+  }
+  commentEl.addEventListener('input', updateChars);
+  updateChars();
   var rating = 0;
   var labels = ['','Terrible','Poor','OK','Good','Excellent'];
   var txt = document.createElement('span');
@@ -211,6 +227,7 @@
     var hp = document.getElementById('rv-web').value;
     if (!rating) { msg.textContent = 'Please pick a star rating first.'; return; }
     if (comment.length < 4) { msg.textContent = 'Your review is too short. Please write a few more words.'; return; }
+    if (comment.length > LIMIT) { msg.textContent = 'Reviews can be at most 1,200 characters. Please shorten yours and try again.'; return; }
     btn.disabled = true;
     btn.textContent = 'Submitting…';
     msg.textContent = '';
@@ -226,11 +243,14 @@
           msg.textContent = 'Thank you. Your review is in and it now appears in the list below.';
           form.reset();
           setRating(0);
+          updateChars();
           load();
         } else if (res.d && res.d.error === 'rate') {
           msg.textContent = 'That was too quick. Please try again in a little while.';
         } else if (res.d && res.d.error === 'short') {
           msg.textContent = 'Your review is too short. Please write a few more words.';
+        } else if (res.d && res.d.error === 'long') {
+          msg.textContent = 'Reviews can be at most 1,200 characters. Please shorten yours and try again.';
         } else {
           msg.textContent = 'Your review did not go through. Please try again, or contact us on WhatsApp.';
         }
