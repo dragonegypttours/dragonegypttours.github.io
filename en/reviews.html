@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guest reviews | Dragon Egypt Tours</title>
-<meta name="description" content="Guest reviews for Dragon Egypt Tours: travellers who joined our Giza, Cairo and Alexandria tours write their own reviews here. You can add yours too.">
+<meta name="description" content="The Dragon Egypt Tours reviews page: visitors rate the tours and leave a few lines here. You can add yours too.">
 <link rel="canonical" href="https://dragonegypttours.com/en/reviews.html">
 <link rel="alternate" hreflang="zh-Hans" href="https://dragonegypttours.com/reviews.html">
 <link rel="alternate" hreflang="en" href="https://dragonegypttours.com/en/reviews.html">
 <link rel="alternate" hreflang="x-default" href="https://dragonegypttours.com/en/reviews.html">
 <meta property="og:title" content="Guest reviews | Dragon Egypt Tours">
-<meta property="og:description" content="Real reviews from guests who joined our tours. You can add yours too.">
+<meta property="og:description" content="Ratings and comments left by visitors on this page. You can add yours too.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dragonegypttours.com/en/reviews.html">
 <meta property="og:site_name" content="Dragon Egypt Tours">
@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="/assets/site.css?v=3">
 <style>
 .stars{display:flex;gap:4px;align-items:center}
-.stars button{background:none;border:0;padding:0 2px;font-size:2.1rem;line-height:1;cursor:pointer;color:#9a8a63;transition:color .12s}
+.stars button{background:none;border:0;padding:0 2px;font-size:2.1rem;line-height:1;cursor:pointer;color:#d8cdb4;transition:color .12s}
 .stars button.on{color:var(--gold)}
 .stars .txt{margin-left:8px;color:var(--muted);font-size:.9rem}
 .rv-list{display:grid;gap:14px;margin:18px 0 0}
@@ -41,14 +41,14 @@
   </div>
 </header>
 
-<div class="page-hero"><div class="wrap"><h1>Guest reviews</h1><p>Guests who joined our tours can leave a review here and read what others said. Reviews are written by the guests themselves and we do not edit them.</p></div></div>
+<div class="page-hero"><div class="wrap"><h1>Guest reviews</h1><p>This page is open to every visitor: rate Dragon Egypt Tours, write a few lines, and read what others said. Comments are written by visitors themselves and we do not edit them.</p></div></div>
 
 <section style="padding-top:26px;padding-bottom:0"><div class="wrap">
   <div class="card" style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;max-width:680px;border:2px solid var(--gold)">
     <img src="/assets/qr-reviews.svg" alt="QR code for this reviews page" width="140" height="140" style="width:140px;height:140px;flex:none;background:#fff">
     <div>
       <b style="font-size:1.05rem">Scan this with your phone camera</b>
-      <p class="hint" style="margin:8px 0 0">It opens this reviews page, where you can leave your own review and read what other guests said.</p>
+      <p class="hint" style="margin:8px 0 0">It opens this reviews page, where you can leave your own review and read what other visitors said.</p>
     </div>
   </div>
 </div></section>
@@ -58,7 +58,7 @@
   <div class="two" style="align-items:start;grid-template-columns:1.15fr .85fr">
     <div class="form">
       <h2 style="margin:0 0 6px">Write your review</h2>
-      <p class="hint" style="margin:0 0 18px">Pick a star rating, write a few lines, and it appears on this page right after you submit. The name is optional.</p>
+      <p class="hint" style="margin:0 0 18px">Pick a star rating, write a few lines, and it shows on this page straight after you submit. The name is optional.</p>
       <form id="review-form" novalidate>
         <div class="field">
           <label>Your rating</label>
@@ -84,7 +84,7 @@
     </div>
     <div class="card">
       <h2>About the reviews</h2>
-      <p>Every review here comes from a guest who joined a Dragon Egypt Tours trip. We do not delete honest reviews and we never write reviews for guests.</p>
+      <p>Ratings and comments here are written by visitors on this page. We do not write them for anyone and we do not change what they say. Comments appear as soon as they are submitted; we only hide one if the content is unsuitable.</p>
       <p style="margin-top:12px">Want to ask something first?</p>
       <ul class="contact-list">
         <li><div><b>WhatsApp / Phone</b><a href="/go/wa">+20 109 201 5849</a></div></li>
@@ -97,7 +97,7 @@
 </div></section>
 
 <section class="band"><div class="wrap">
-  <h2 style="margin-bottom:4px">What guests say</h2>
+  <h2 style="margin-bottom:4px">What visitors say</h2>
   <p class="hint" style="margin-top:0" id="rv-count"></p>
   <div class="rv-list" id="rv-list"><p class="hint">Loading…</p></div>
 </div></section>
@@ -181,14 +181,14 @@
   }
   function render(items){
     if (!items.length) {
-      listEl.innerHTML = '<p class="hint">No reviews yet. If you have travelled with us, you are welcome to be the first to leave one.</p>';
+      listEl.innerHTML = '<p class="hint">No reviews yet. You are welcome to be the first visitor to leave one.</p>';
       countEl.textContent = '';
       return;
     }
     var html = '';
     for (var i = 0; i < items.length; i++) {
       var r = items[i];
-      html += '<div class="rv"><div class="top"><span class="who">' + esc(r.name || 'Anonymous guest') + '</span>'
+      html += '<div class="rv"><div class="top"><span class="who">' + esc(r.name || 'Anonymous visitor') + '</span>'
             + '<span class="st">' + stars(r.rating) + '</span>'
             + '<span class="when">' + esc(fmtDate(r.created_at)) + '</span></div>'
             + '<p>' + esc(r.comment) + '</p></div>';
