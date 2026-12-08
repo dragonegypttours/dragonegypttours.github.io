@@ -7,17 +7,44 @@
     });
   }
 
+  function ping() {
+    try { if (navigator.sendBeacon) { navigator.sendBeacon('/go/wx'); } else { fetch('/go/wx', { method: 'POST', keepalive: true }); } } catch (e) {}
+  }
+  function copyText(v, done) {
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(v).then(done, done); }
+    else {
+      var ta = document.createElement('textarea'); ta.value = v; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta); done();
+    }
+  }
+
   var copiers = document.querySelectorAll('[data-copy]');
   Array.prototype.forEach.call(copiers, function (el) {
     el.addEventListener('click', function () {
       var v = el.getAttribute('data-copy'), old = el.textContent;
       var done = function () { el.textContent = '已复制微信号 ' + v; setTimeout(function () { el.textContent = old; }, 2200); };
-      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(v).then(done, done); }
-      else {
-        var ta = document.createElement('textarea'); ta.value = v; document.body.appendChild(ta); ta.select();
-        try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta); done();
-      }
+      ping();
+      copyText(v, done);
     });
+  });
+
+  var isZh = (document.documentElement.getAttribute('lang') || '').indexOf('zh') === 0;
+  var ids = document.querySelectorAll('.sel');
+  Array.prototype.forEach.call(ids, function (el) {
+    var v = (el.textContent || '').trim();
+    if (v !== 'F1108442475' || el.getAttribute('data-copy-added')) return;
+    el.setAttribute('data-copy-added', '1');
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'copy-mini';
+    b.style.cssText = 'margin-left:8px;padding:2px 10px;font:inherit;font-size:.85em;cursor:pointer;border:1px solid currentColor;border-radius:999px;background:transparent;color:inherit';
+    var label = isZh ? '复制' : 'Copy';
+    b.textContent = label;
+    b.addEventListener('click', function () {
+      ping();
+      copyText(v, function () { b.textContent = isZh ? '已复制' : 'Copied'; setTimeout(function () { b.textContent = label; }, 2200); });
+    });
+    el.parentNode.insertBefore(b, el.nextSibling);
   });
 
   var form = document.getElementById('enquiry');
