@@ -211,8 +211,9 @@
     var v = PHOTOS[id];
     if (!v) return '';
     v = String(v).trim();
+    v = v.replace(/^\/+/, '');
     if (!/^images\/reviews\/[A-Za-z0-9._-]+$/.test(v)) return '';
-    return v;
+    return '/' + v;
   }
   function photoHtml(r){
     var p = photoPath(r.id);
