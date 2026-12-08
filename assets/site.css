@@ -188,3 +188,5 @@ details.faq p{margin:0 0 14px;color:var(--muted)}
 .review{margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px}
 .review p{margin:0 0 12px;color:var(--ink)}
 .review cite{font-style:normal;font-weight:600;color:var(--gold-dk);font-size:.92rem}
+.btn.ghost{border:2px solid #b8862b;background:#fff;color:#6f4f10}
+.btn.ghost:hover{background:#f1e9d8}
