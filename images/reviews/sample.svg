@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-label="Sample photo placeholder">
+<rect width="1200" height="900" fill="#f4ecd8"/>
+<circle cx="880" cy="220" r="90" fill="#e2b857"/>
+<polygon points="200,760 500,420 700,760" fill="#c8a05a"/>
+<polygon points="520,760 760,500 1000,760" fill="#b58b45"/>
+<rect x="0" y="760" width="1200" height="140" fill="#e8dcc0"/>
+<text x="600" y="845" font-family="Helvetica,Arial,sans-serif" font-size="44" fill="#5c4a22" text-anchor="middle">sample photo placeholder</text>
+</svg>
