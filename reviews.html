@@ -70,7 +70,8 @@
         </div>
         <div class="field">
           <label for="rv-comment">您的评价</label>
-          <textarea id="rv-comment" name="comment" rows="5" maxlength="400" placeholder="行程安排、导游讲解、接送是否准时，都可以写在这里。" required></textarea>
+          <textarea id="rv-comment" name="comment" rows="5" maxlength="1200" placeholder="行程安排、导游讲解、接送是否准时，都可以写在这里。" required></textarea>
+          <div class="hint" id="rv-chars" style="margin-top:6px;text-align:right">0 / 1200</div>
         </div>
         <div class="hp" aria-hidden="true">
           <label for="rv-web">网站</label>
@@ -133,6 +134,21 @@
   var listEl = document.getElementById('rv-list');
   var countEl = document.getElementById('rv-count');
   var btn = document.getElementById('rv-submit');
+  var commentEl = document.getElementById('rv-comment');
+  var charsEl = document.getElementById('rv-chars');
+  var LIMIT = 1200;
+  function updateChars(){
+    var n = commentEl.value.length;
+    if (n >= LIMIT) {
+      charsEl.textContent = n + ' / ' + LIMIT + '，已达到上限，无法继续输入。';
+      charsEl.style.color = '#b3261e';
+    } else {
+      charsEl.textContent = n + ' / ' + LIMIT;
+      charsEl.style.color = '';
+    }
+  }
+  commentEl.addEventListener('input', updateChars);
+  updateChars();
   var rating = 0;
   var labels = ['','很差','一般','还行','很好','非常好'];
   var txt = document.createElement('span');
@@ -211,6 +227,7 @@
     var hp = document.getElementById('rv-web').value;
     if (!rating) { msg.textContent = '请先点星星选一个评分。'; return; }
     if (comment.length < 4) { msg.textContent = '评价内容太短了，请多写几个字。'; return; }
+    if (comment.length > LIMIT) { msg.textContent = '评价最多 ' + LIMIT + ' 字，请删掉一些再提交。'; return; }
     btn.disabled = true;
     btn.textContent = '正在提交…';
     msg.textContent = '';
@@ -226,11 +243,14 @@
           msg.textContent = '谢谢您！评价已经收到，已经显示在下面的列表里。';
           form.reset();
           setRating(0);
+          updateChars();
           load();
         } else if (res.d && res.d.error === 'rate') {
           msg.textContent = '提交太频繁了，请过一会儿再试。';
         } else if (res.d && res.d.error === 'short') {
           msg.textContent = '评价内容太短了，请多写几个字。';
+        } else if (res.d && res.d.error === 'long') {
+          msg.textContent = '评价最多 ' + LIMIT + ' 字，请删掉一些再提交。';
         } else {
           msg.textContent = '提交没有成功，请稍后再试，或通过 WhatsApp 联系我们。';
         }
