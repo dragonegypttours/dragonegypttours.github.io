@@ -29,6 +29,12 @@
 .rv .st{color:var(--gold);letter-spacing:3px;font-size:1.05rem}
 .rv .st i{color:#e2d8c1;font-style:normal}
 .rv p{margin:8px 0 0;white-space:pre-wrap;word-break:break-word}
+.rv .shot{display:block;margin:12px 0 0;padding:0;border:0;background:none;line-height:0;cursor:zoom-in}
+.rv .shot img{display:block;width:104px;height:104px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+.rv-lb{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;background:rgba(24,19,9,.88);padding:16px}
+.rv-lb.open{display:flex}
+.rv-lb img{max-width:min(1100px,96vw);max-height:86vh;width:auto;height:auto;border-radius:10px}
+.rv-lb .x{position:absolute;top:12px;right:14px;width:42px;height:42px;border:0;border-radius:999px;background:rgba(255,255,255,.94);color:#241d0e;font-size:24px;line-height:1;cursor:pointer}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 </style>
 </head>
@@ -124,6 +130,7 @@
     <div style="margin-top:8px"><a href="https://g.page/r/CYUjXEQAaLI8EBM/review" target="_blank" rel="noopener" style="color:inherit;opacity:.72;text-decoration:underline;font-size:13px">Leave us a Google review</a></div>
   </div>
 </footer>
+<div class="rv-lb" id="rv-lb" role="dialog" aria-modal="true" aria-label="Photo preview"><button type="button" class="x" id="rv-lb-x" aria-label="Close">×</button><img id="rv-lb-img" alt=""></div>
 <script src="/assets/site.js?v=3"></script>
 <script>
 (function(){
@@ -195,6 +202,40 @@
     var p = function(x){ return x < 10 ? '0' + x : '' + x; };
     return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
   }
+  // Photos: put the image in the images/reviews/ folder, then map the review id to the file path.
+  // Reviews without a photo need no entry and show no photo. Example: 4: 'images/reviews/example.webp',
+  var PHOTOS = {
+    // 4: 'images/reviews/example.webp',
+  };
+  function photoPath(id){
+    var v = PHOTOS[id];
+    if (!v) return '';
+    v = String(v).trim();
+    if (!/^images\/reviews\/[A-Za-z0-9._-]+$/.test(v)) return '';
+    return v;
+  }
+  function photoHtml(r){
+    var p = photoPath(r.id);
+    if (!p) return '';
+    return '<button type="button" class="shot" data-full="' + esc(p) + '" aria-label="View larger photo">'
+         + '<img src="' + esc(p) + '" alt="' + esc((r.name || 'Anonymous visitor') + ' photo') + '" width="104" height="104" loading="lazy" decoding="async"></button>';
+  }
+  var lb = document.getElementById('rv-lb');
+  var lbImg = document.getElementById('rv-lb-img');
+  function closeLb(){ lb.classList.remove('open'); lbImg.removeAttribute('src'); lbImg.setAttribute('alt', ''); }
+  listEl.addEventListener('click', function(e){
+    var t = e.target;
+    while (t && t !== listEl && !(t.classList && t.classList.contains('shot'))) t = t.parentNode;
+    if (!t || t === listEl) return;
+    var src = t.getAttribute('data-full');
+    if (!src) return;
+    var im = t.querySelector('img');
+    lbImg.setAttribute('src', src);
+    lbImg.setAttribute('alt', im ? im.getAttribute('alt') : '');
+    lb.classList.add('open');
+  });
+  lb.addEventListener('click', function(e){ if (e.target === lb || e.target.id === 'rv-lb-x') closeLb(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeLb(); });
   function render(items){
     if (!items.length) {
       listEl.innerHTML = '<p class="hint">No reviews yet. You are welcome to be the first visitor to leave one.</p>';
@@ -207,7 +248,8 @@
       html += '<div class="rv"><div class="top"><span class="who">' + esc(r.name || 'Anonymous visitor') + '</span>'
             + '<span class="st">' + stars(r.rating) + '</span>'
             + '<span class="when">' + esc(fmtDate(r.created_at)) + '</span></div>'
-            + '<p>' + esc(r.comment) + '</p></div>';
+            + '<p>' + esc(r.comment) + '</p>'
+            + photoHtml(r) + '</div>';
     }
     listEl.innerHTML = html;
     countEl.textContent = items.length + (items.length === 1 ? ' review' : ' reviews');
