@@ -70,7 +70,7 @@
   <div class="two" style="align-items:start;grid-template-columns:1.15fr .85fr">
     <div class="form">
       <h2 style="margin:0 0 6px">Write your review</h2>
-      <p class="hint" style="margin:0 0 18px">Pick a star rating, write a few lines, and it shows on this page straight after you submit. The name is optional.</p>
+      <p class="hint" style="margin:0 0 18px">Pick a star rating, write a few lines, and we check it before it shows on this page. The name is optional.</p>
       <form id="review-form" novalidate>
         <div class="field">
           <label>Your rating</label>
@@ -177,10 +177,10 @@
   function updateChars(){
     var n = commentEl.value.length;
     if (n >= LIMIT) {
-      charsEl.textContent = n.toLocaleString('en-US') + ' / 1,200 - you have reached the limit, so no more text will be accepted.';
+      charsEl.textContent = n.toLocaleString('en-US') + ' / 1,000 - you have reached the limit, so no more text will be accepted.';
       charsEl.style.color = '#b3261e';
     } else {
-      charsEl.textContent = n.toLocaleString('en-US') + ' / 1,200';
+      charsEl.textContent = n.toLocaleString('en-US') + ' / 1,000';
       charsEl.style.color = '';
     }
   }
