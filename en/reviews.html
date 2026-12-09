@@ -36,6 +36,12 @@
 .rv-lb img{max-width:min(1100px,96vw);max-height:86vh;width:auto;height:auto;border-radius:10px}
 .rv-lb .x{position:absolute;top:12px;right:14px;width:42px;height:42px;border:0;border-radius:999px;background:rgba(255,255,255,.94);color:#241d0e;font-size:24px;line-height:1;cursor:pointer}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  #review-form select{width:100%;font:inherit;padding:12px;border:1px solid #ddd;border-radius:12px;background:#fff;color:inherit}
+  #review-form input[type=file]{font:inherit;padding:10px 0;max-width:100%}
+  .consent{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.5}
+  .consent input{margin-top:3px;width:20px;height:20px;flex:0 0 auto}
+  .photo-prev{margin-top:10px}
+  .photo-prev img{width:96px;height:96px;object-fit:cover;border-radius:12px;border:1px solid #ddd}
 </style>
 </head>
 <body>
@@ -72,15 +78,39 @@
         </div>
         <div class="field">
           <label for="rv-name">Your name (optional)</label>
-          <input id="rv-name" name="name" type="text" maxlength="24" placeholder="For example: Sarah" autocomplete="off">
+          <input id="rv-name" name="name" type="text" maxlength="24" placeholder="e.g. Sarah" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="rv-tour">Which tour did you join</label>
+          <select id="rv-tour" name="tour">
+            <option value="">Choose your tour</option>
+            <option value="luxor-hot-air-balloon">Luxor hot air balloon</option>
+            <option value="pyramids-grand-egyptian-museum">Pyramids &amp; Grand Egyptian Museum</option>
+            <option value="pyramids-egyptian-museum">Pyramids, Sphinx &amp; Egyptian Museum</option>
+            <option value="saqqara-memphis-dahshur">Saqqara, Memphis &amp; Dahshur</option>
+            <option value="islamic-coptic-cairo">Islamic &amp; Coptic Cairo</option>
+            <option value="night-nile">Night tour &amp; Nile views</option>
+            <option value="alexandria-day">Alexandria day trip</option>
+            <option value="airport-transfers">Airport transfers</option>
+            <option value="other">Other / not decided</option>
+          </select>
         </div>
         <div class="field">
           <label for="rv-comment">Your review</label>
-          <textarea id="rv-comment" name="comment" rows="5" maxlength="1200" placeholder="How the tour was planned, the guiding, whether the pick-up was on time - write whatever you like." required></textarea>
-          <div class="hint" id="rv-chars" style="margin-top:6px;text-align:right">0 / 1,200</div>
+          <textarea id="rv-comment" name="comment" rows="5" maxlength="1000" placeholder="How was the itinerary, the guide, the pickups, the timing?" required></textarea>
+          <div class="hint" id="rv-chars" style="margin-top:6px;text-align:right">0 / 1000</div>
+        </div>
+        <div class="field">
+          <label for="rv-photo">Photo (optional, one photo)</label>
+          <input id="rv-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif">
+          <div class="hint" id="rv-photo-msg">JPG, PNG or WebP. It is resized to under 200 KB automatically.</div>
+          <div class="photo-prev" id="rv-photo-prev"></div>
+        </div>
+        <div class="field">
+          <label class="consent"><input id="rv-consent" type="checkbox"> I agree to show my review and photo on the site.</label>
         </div>
         <div class="hp" aria-hidden="true">
-          <label for="rv-web">网站</label>
+          <label for="rv-web">Website</label>
           <input id="rv-web" name="website" type="text" tabindex="-1" autocomplete="off">
         </div>
         <div class="btn-row">
@@ -143,7 +173,7 @@
   var btn = document.getElementById('rv-submit');
   var commentEl = document.getElementById('rv-comment');
   var charsEl = document.getElementById('rv-chars');
-  var LIMIT = 1200;
+  var LIMIT = 1000;
   function updateChars(){
     var n = commentEl.value.length;
     if (n >= LIMIT) {
@@ -263,49 +293,136 @@
         listEl.innerHTML = '<p class="hint">Reviews could not load right now. Please refresh the page, or contact us on WhatsApp.</p>';
       });
   }
+  var T = {
+ "photo_hint": "JPG, PNG or WebP. It is resized to under 200 KB automatically.",
+ "photo_working": "Preparing your photo…",
+ "photo_bigfile": "That photo is over 8 MB. Please choose a smaller one.",
+ "photo_type": "That file is not an image. Please choose a JPG or PNG.",
+ "photo_fail": "We could not open that photo (it may be HEIC). Please use JPG or PNG, or send it to us on WeChat: F1108442475",
+ "photo_big": "The photo is still too large after resizing. Please choose a smaller one.",
+ "photo_ok": "Photo ready ({kb} KB).",
+ "photo_wait": "The photo is still being prepared. One moment.",
+ "need_rating": "Please tap the stars to choose a rating.",
+ "too_short": "Your review is a little short. Please add a few more words.",
+ "too_long": "Reviews are limited to 1000 characters. Please shorten it.",
+ "need_tour": "Please choose which tour you joined.",
+ "need_consent": "Please tick the box so we can show your review and photo.",
+ "sending": "Sending…",
+ "submit": "Submit review",
+ "sent": "Thank you. Your review has been received and will appear once we have checked it.",
+ "rate": "That is a lot of submissions. Please try again later, or message us on WeChat: F1108442475",
+ "fail": "The review did not send. Please try again later, or contact us on WeChat: F1108442475"
+};
+  var MAXRAW = 8 * 1024 * 1024;
+  var photoEl = document.getElementById('rv-photo');
+  var photoMsg = document.getElementById('rv-photo-msg');
+  var photoPrev = document.getElementById('rv-photo-prev');
+  var consentEl = document.getElementById('rv-consent');
+  var tourEl = document.getElementById('rv-tour');
+  var photoData = '';
+  var photoBusy = false;
+  function showPrev(url){
+    if (!url) { photoPrev.innerHTML = ''; return; }
+    photoPrev.innerHTML = '<img src="' + url + '" alt="" width="96" height="96">';
+  }
+  function photoReset(m){
+    photoData = ''; showPrev(''); photoEl.value = '';
+    if (m) photoMsg.textContent = m;
+  }
+  function decodeFail(){ photoBusy = false; photoReset(T.photo_fail); }
+  function processPhoto(file){
+    photoBusy = true; photoData = ''; showPrev('');
+    photoMsg.textContent = T.photo_working;
+    if (file.size > MAXRAW) { photoBusy = false; photoReset(T.photo_bigfile); return; }
+    var ty = String(file.type || '').toLowerCase();
+    var nm = String(file.name || '').toLowerCase();
+    var okType = /^image\/(jpeg|png|webp|heic|heif)$/.test(ty) || /\.(jpe?g|png|webp|heic|heif)$/.test(nm);
+    if (!okType) { photoBusy = false; photoReset(T.photo_type); return; }
+    var url = URL.createObjectURL(file);
+    var img = new Image();
+    img.onload = function(){
+      try {
+        var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+        if (!w || !h) { URL.revokeObjectURL(url); decodeFail(); return; }
+        var scale = Math.min(1, 1200 / w);
+        var cw = Math.max(1, Math.round(w * scale)), ch = Math.max(1, Math.round(h * scale));
+        var c = document.createElement('canvas');
+        c.width = cw; c.height = ch;
+        c.getContext('2d').drawImage(img, 0, 0, cw, ch);
+        URL.revokeObjectURL(url);
+        var q = 0.82;
+        (function attempt(){
+          c.toBlob(function(blob){
+            if (!blob) { decodeFail(); return; }
+            if (blob.size > 200 * 1024 && q > 0.42) { q -= 0.12; attempt(); return; }
+            if (blob.size > 200 * 1024) { photoBusy = false; photoReset(T.photo_big); return; }
+            var fr = new FileReader();
+            fr.onload = function(){
+              photoData = String(fr.result);
+              showPrev(photoData);
+              photoMsg.textContent = T.photo_ok.replace('{kb}', Math.round(blob.size / 1024));
+              photoBusy = false;
+            };
+            fr.onerror = function(){ decodeFail(); };
+            fr.readAsDataURL(blob);
+          }, 'image/webp', q);
+        })();
+      } catch (err) { URL.revokeObjectURL(url); decodeFail(); }
+    };
+    img.onerror = function(){ URL.revokeObjectURL(url); decodeFail(); };
+    img.src = url;
+  }
+  photoEl.addEventListener('change', function(){
+    var f = photoEl.files && photoEl.files[0];
+    if (!f) { photoBusy = false; photoReset(T.photo_hint); return; }
+    processPhoto(f);
+  });
+  function done(m){ btn.disabled = false; btn.textContent = T.submit; msg.textContent = m; }
   form.addEventListener('submit', function(e){
     e.preventDefault();
     var comment = document.getElementById('rv-comment').value.trim();
     var name = document.getElementById('rv-name').value.trim();
     var hp = document.getElementById('rv-web').value;
-    if (!rating) { msg.textContent = 'Please pick a star rating first.'; return; }
-    if (comment.length < 4) { msg.textContent = 'Your review is too short. Please write a few more words.'; return; }
-    if (comment.length > LIMIT) { msg.textContent = 'Reviews can be at most 1,200 characters. Please shorten yours and try again.'; return; }
-    btn.disabled = true;
-    btn.textContent = 'Submitting…';
-    msg.textContent = '';
+    if (!rating) { msg.textContent = T.need_rating; return; }
+    if (comment.length < 4) { msg.textContent = T.too_short; return; }
+    if (comment.length > LIMIT) { msg.textContent = T.too_long; return; }
+    if (!tourEl.value) { msg.textContent = T.need_tour; return; }
+    if (!consentEl.checked) { msg.textContent = T.need_consent; return; }
+    if (photoBusy) { msg.textContent = T.photo_wait; return; }
+    btn.disabled = true; btn.textContent = T.sending; msg.textContent = '';
+    var payload = {
+      name: name, rating: rating, comment: comment, tour: tourEl.value,
+      consent: true, website: hp, photo: photoData || ''
+    };
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = setTimeout(function(){ if (ctrl) { try { ctrl.abort(); } catch (e) {} } }, 8000);
     fetch(API, {
       method: 'POST',
       headers: {'Content-Type':'application/json'},
-      body: JSON.stringify({name: name, rating: rating, comment: comment, website: hp})
+      body: JSON.stringify(payload),
+      signal: ctrl ? ctrl.signal : undefined
     }).then(function(r){ return r.json().then(function(d){ return {ok: r.ok, d: d}; }); })
       .then(function(res){
-        btn.disabled = false;
-        btn.textContent = 'Submit review';
-        if (res.ok && res.d.ok) {
-          msg.textContent = 'Thank you. Your review is in and it now appears in the list below.';
-          form.reset();
-          setRating(0);
-          updateChars();
-          load();
-        } else if (res.d && res.d.error === 'rate') {
-          msg.textContent = 'That was too quick. Please try again in a little while.';
-        } else if (res.d && res.d.error === 'short') {
-          msg.textContent = 'Your review is too short. Please write a few more words.';
-        } else if (res.d && res.d.error === 'long') {
-          msg.textContent = 'Reviews can be at most 1,200 characters. Please shorten yours and try again.';
-        } else {
-          msg.textContent = 'Your review did not go through. Please try again, or contact us on WhatsApp.';
-        }
+        clearTimeout(timer);
+        var er = (res.d && res.d.error) || '';
+        if (res.ok && res.d && res.d.ok) {
+          done(T.sent);
+          form.reset(); setRating(0); updateChars();
+          photoBusy = false; photoReset(T.photo_hint);
+        } else if (er === 'rate') { done(T.rate); }
+        else if (er === 'long') { done(T.too_long); }
+        else if (er === 'short') { done(T.too_short); }
+        else if (er === 'photo_type') { done(T.photo_type); }
+        else if (er === 'photo_big') { done(T.photo_big); }
+        else if (er === 'consent') { done(T.need_consent); }
+        else if (er === 'tour') { done(T.need_tour); }
+        else { done(T.fail); }
       })
-      .catch(function(){
-        btn.disabled = false;
-        btn.textContent = 'Submit review';
-        msg.textContent = 'The connection looks down. Please try again, or contact us on WhatsApp.';
-      });
+      .catch(function(){ clearTimeout(timer); done(T.fail); });
   });
   load();
 })();
+
 </script>
 </body>
 </html>
