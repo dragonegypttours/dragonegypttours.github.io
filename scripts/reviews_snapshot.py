@@ -13,7 +13,7 @@ OPEN_P = '<p class="hint" style="margin-top:0" id="rv-count">'
 OPEN_LIST = '<div class="rv-list" id="rv-list">'
 PAGES = [
     ('reviews.html', '匿名游客', '共 {n} 条评价'),
-    ('en/reviews.html', 'Guest', '{n} reviews'),
+    ('en/reviews.html', 'Anonymous visitor', '{n} reviews'),
 ]
 
 
@@ -83,6 +83,11 @@ def main():
         close_p = s.find('>', i) + 1
         end_p = s.find('</p>', close_p)
         new = s[:close_p] + cnt.format(n=len(revs)) + s[end_p:]
+        # the count text can change length, so re-locate the list after the splice
+        j = new.find(OPEN_LIST, close_p)
+        if j == -1:
+            print(path, 'markers not found - skipped')
+            continue
         k_end = find_close_div(new, j)
         if k_end is None:
             print(path, 'unbalanced list - skipped')
