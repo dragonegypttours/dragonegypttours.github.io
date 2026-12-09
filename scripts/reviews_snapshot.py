@@ -22,9 +22,10 @@ def stars(n):
     return '\u2605' * n
 
 
-def block(r, anon):
+def block(r, anon, use_en=False):
     name = html.escape(r.get('name') or anon)
-    comment = html.escape(r.get('comment') or '')
+    body = (r.get('comment_en') if use_en and r.get('comment_en') else r.get('comment')) or ''
+    comment = html.escape(body)
     date = str(r.get('created_at') or '')[:10]
     st = stars(r.get('rating'))
     st_html = '<span class="st">' + st + '</span>' if st else ''
@@ -87,7 +88,8 @@ def main():
             print(path, 'unbalanced list - skipped')
             continue
         inner_start = j + len(OPEN_LIST)
-        new = new[:inner_start] + ''.join(block(r, anon) for r in revs) + new[k_end - len('</div>'):]
+        use_en = path.startswith('en/')
+        new = new[:inner_start] + ''.join(block(r, anon, use_en) for r in revs) + new[k_end - len('</div>'):]
         if new != s:
             p.write_text(new, encoding='utf-8')
             changed.append(path)
