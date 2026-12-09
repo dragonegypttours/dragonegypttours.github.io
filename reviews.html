@@ -135,8 +135,8 @@
 
 <section class="band"><div class="wrap">
   <h2 style="margin-bottom:4px">大家留下的评价</h2>
-  <p class="hint" style="margin-top:0" id="rv-count"></p>
-  <div class="rv-list" id="rv-list"><p class="hint">正在加载…</p></div>
+  <p class="hint" style="margin-top:0" id="rv-count">共 3 条评价</p>
+  <div class="rv-list" id="rv-list"><div class="rv"><div class="top"><span class="who">陈女士</span><span class="st">★★★★★</span><span class="when">2026-12-09</span></div><p>导游讲解非常好，而且很热情，对我们回答的问题也很细心，非常喜欢这个导游</p></div><div class="rv"><div class="top"><span class="who">洋洋</span><span class="st">★★★★★</span><span class="when">2026-12-08</span></div><p>这次参观大埃及博物馆（GEM），真的要特别感谢欧导游，让我们的整个行程体验感直接拉满！ 我们一行人中有长辈老人，对讲解的节奏和清晰度要求比较高。欧导全程非常有耐心，主动放慢脚步，并不时确认大家有没有听懂，照顾得无微不至。 他的讲解内容非常扎实，绝不是走马观花的表面介绍，而是从宏观的历史背景，到微观的文物细节，再到深层的文化寓意和趣味故事，层层递进、逻辑清晰，听起来引人入胜、一点也不觉得累。同时，他的风格幽默风趣，巧妙穿插了许多轻松的小笑话，把长辈们也逗得开开心心，全场气氛活跃、绝无冷场。 最让人印象深刻的是他的中文极其纯正自然，表达流畅地道，完全没有任何沟通障碍，对中国游客超级友好！此外，他的专业知识储备非常深厚，无论是宏大的法老历史、神秘的木乃伊，还是文物背后的考古发现，真正做到“问什么答什么”，让人感到格外专业和安心。 在费用方面也非常公道透明，没有任何隐形消费或临</p></div><div class="rv"><div class="top"><span class="who">lyly</span><span class="st">★★★★★</span><span class="when">2026-12-08</span></div><p>these one of my beautiful trip ever thanks</p></div></div>
 </div></section>
 
 <footer>
@@ -290,6 +290,7 @@
       .then(function(r){ return r.json(); })
       .then(function(d){ render((d && d.reviews) || []); })
       .catch(function(){
+        if (listEl.querySelector('.rv')) return;
         listEl.innerHTML = '<p class="hint">评价暂时加载不出来，请刷新页面试试，或者直接通过 WhatsApp 联系我们。</p>';
       });
   }
