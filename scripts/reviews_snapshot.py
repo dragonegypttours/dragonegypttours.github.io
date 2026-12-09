@@ -19,16 +19,18 @@ PAGES = [
 
 def stars(n):
     n = max(0, min(5, int(n or 0)))
-    return '\u2605' * n + '\u2606' * (5 - n)
+    return '\u2605' * n
 
 
 def block(r, anon):
     name = html.escape(r.get('name') or anon)
     comment = html.escape(r.get('comment') or '')
     date = str(r.get('created_at') or '')[:10]
+    st = stars(r.get('rating'))
+    st_html = '<span class="st">' + st + '</span>' if st else ''
+    when_html = '<span class="when">' + date + '</span>' if date else ''
     return ('<div class="rv"><div class="top"><span class="who">' + name
-            + '</span><span class="st">' + stars(r.get('rating')) + '</span><span class="when">'
-            + date + '</span></div><p>' + comment + '</p></div>')
+            + '</span>' + st_html + when_html + '</div><p>' + comment + '</p></div>')
 
 
 def find_close_div(s, start):
