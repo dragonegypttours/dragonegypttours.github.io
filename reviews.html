@@ -36,6 +36,12 @@
 .rv-lb img{max-width:min(1100px,96vw);max-height:86vh;width:auto;height:auto;border-radius:10px}
 .rv-lb .x{position:absolute;top:12px;right:14px;width:42px;height:42px;border:0;border-radius:999px;background:rgba(255,255,255,.94);color:#241d0e;font-size:24px;line-height:1;cursor:pointer}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  #review-form select{width:100%;font:inherit;padding:12px;border:1px solid #ddd;border-radius:12px;background:#fff;color:inherit}
+  #review-form input[type=file]{font:inherit;padding:10px 0;max-width:100%}
+  .consent{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.5}
+  .consent input{margin-top:3px;width:20px;height:20px;flex:0 0 auto}
+  .photo-prev{margin-top:10px}
+  .photo-prev img{width:96px;height:96px;object-fit:cover;border-radius:12px;border:1px solid #ddd}
 </style>
 </head>
 <body>
@@ -75,9 +81,33 @@
           <input id="rv-name" name="name" type="text" maxlength="24" placeholder="例如：王女士" autocomplete="off">
         </div>
         <div class="field">
+          <label for="rv-tour">参加了哪个行程</label>
+          <select id="rv-tour" name="tour">
+            <option value="">请选择行程</option>
+            <option value="luxor-hot-air-balloon">卢克索热气球</option>
+            <option value="pyramids-grand-egyptian-museum">金字塔与大埃及博物馆</option>
+            <option value="pyramids-egyptian-museum">金字塔、狮身人面像与埃及博物馆</option>
+            <option value="saqqara-memphis-dahshur">萨卡拉、孟菲斯与达赫舒尔</option>
+            <option value="islamic-coptic-cairo">伊斯兰老城与科普特老城</option>
+            <option value="night-nile">夜游与尼罗河夜景</option>
+            <option value="alexandria-day">亚历山大一日游</option>
+            <option value="airport-transfers">机场接送与接机</option>
+            <option value="other">其他 / 还没决定</option>
+          </select>
+        </div>
+        <div class="field">
           <label for="rv-comment">您的评价</label>
-          <textarea id="rv-comment" name="comment" rows="5" maxlength="1200" placeholder="行程安排、导游讲解、接送是否准时，都可以写在这里。" required></textarea>
-          <div class="hint" id="rv-chars" style="margin-top:6px;text-align:right">0 / 1200</div>
+          <textarea id="rv-comment" name="comment" rows="5" maxlength="1000" placeholder="行程安排、导游讲解、接送是否准时，都可以写在这里。" required></textarea>
+          <div class="hint" id="rv-chars" style="margin-top:6px;text-align:right">0 / 1000</div>
+        </div>
+        <div class="field">
+          <label for="rv-photo">照片（选填，最多一张）</label>
+          <input id="rv-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif">
+          <div class="hint" id="rv-photo-msg">支持 JPG、PNG、WebP，会自动压缩到 200KB 以内。</div>
+          <div class="photo-prev" id="rv-photo-prev"></div>
+        </div>
+        <div class="field">
+          <label class="consent"><input id="rv-consent" type="checkbox"> 我同意网站在评价中显示我的评价和照片。</label>
         </div>
         <div class="hp" aria-hidden="true">
           <label for="rv-web">网站</label>
@@ -143,7 +173,7 @@
   var btn = document.getElementById('rv-submit');
   var commentEl = document.getElementById('rv-comment');
   var charsEl = document.getElementById('rv-chars');
-  var LIMIT = 1200;
+  var LIMIT = 1000;
   function updateChars(){
     var n = commentEl.value.length;
     if (n >= LIMIT) {
@@ -263,49 +293,136 @@
         listEl.innerHTML = '<p class="hint">评价暂时加载不出来，请刷新页面试试，或者直接通过 WhatsApp 联系我们。</p>';
       });
   }
+  var T = {
+ "photo_hint": "支持 JPG、PNG、WebP，会自动压缩到 200KB 以内。",
+ "photo_working": "正在处理照片…",
+ "photo_bigfile": "这张照片太大了（超过 8MB），请换一张。",
+ "photo_type": "这个文件不是图片，请选择 JPG 或 PNG。",
+ "photo_fail": "这张照片打不开（可能是 HEIC 格式），请换 JPG 或 PNG，或直接加微信发给我们：F1108442475",
+ "photo_big": "照片压缩后还是太大，请换一张小一点的。",
+ "photo_ok": "照片已准备好（{kb}KB）。",
+ "photo_wait": "照片还在处理，请稍等一下。",
+ "need_rating": "请先点星星选一个评分。",
+ "too_short": "评价内容太短了，请多写几个字。",
+ "too_long": "评价最多 1000 字，请删掉一些再提交。",
+ "need_tour": "请选择您参加的行程。",
+ "need_consent": "请勾选同意，我们才会显示您的评价和照片。",
+ "sending": "正在提交…",
+ "submit": "提交评价",
+ "sent": "谢谢您！评价已经收到，审核通过后会显示在页面上。",
+ "rate": "提交太频繁了，请过一会儿再试，或直接加微信：F1108442475",
+ "fail": "提交没有成功，请稍后再试，或加微信联系我们：F1108442475"
+};
+  var MAXRAW = 8 * 1024 * 1024;
+  var photoEl = document.getElementById('rv-photo');
+  var photoMsg = document.getElementById('rv-photo-msg');
+  var photoPrev = document.getElementById('rv-photo-prev');
+  var consentEl = document.getElementById('rv-consent');
+  var tourEl = document.getElementById('rv-tour');
+  var photoData = '';
+  var photoBusy = false;
+  function showPrev(url){
+    if (!url) { photoPrev.innerHTML = ''; return; }
+    photoPrev.innerHTML = '<img src="' + url + '" alt="" width="96" height="96">';
+  }
+  function photoReset(m){
+    photoData = ''; showPrev(''); photoEl.value = '';
+    if (m) photoMsg.textContent = m;
+  }
+  function decodeFail(){ photoBusy = false; photoReset(T.photo_fail); }
+  function processPhoto(file){
+    photoBusy = true; photoData = ''; showPrev('');
+    photoMsg.textContent = T.photo_working;
+    if (file.size > MAXRAW) { photoBusy = false; photoReset(T.photo_bigfile); return; }
+    var ty = String(file.type || '').toLowerCase();
+    var nm = String(file.name || '').toLowerCase();
+    var okType = /^image\/(jpeg|png|webp|heic|heif)$/.test(ty) || /\.(jpe?g|png|webp|heic|heif)$/.test(nm);
+    if (!okType) { photoBusy = false; photoReset(T.photo_type); return; }
+    var url = URL.createObjectURL(file);
+    var img = new Image();
+    img.onload = function(){
+      try {
+        var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+        if (!w || !h) { URL.revokeObjectURL(url); decodeFail(); return; }
+        var scale = Math.min(1, 1200 / w);
+        var cw = Math.max(1, Math.round(w * scale)), ch = Math.max(1, Math.round(h * scale));
+        var c = document.createElement('canvas');
+        c.width = cw; c.height = ch;
+        c.getContext('2d').drawImage(img, 0, 0, cw, ch);
+        URL.revokeObjectURL(url);
+        var q = 0.82;
+        (function attempt(){
+          c.toBlob(function(blob){
+            if (!blob) { decodeFail(); return; }
+            if (blob.size > 200 * 1024 && q > 0.42) { q -= 0.12; attempt(); return; }
+            if (blob.size > 200 * 1024) { photoBusy = false; photoReset(T.photo_big); return; }
+            var fr = new FileReader();
+            fr.onload = function(){
+              photoData = String(fr.result);
+              showPrev(photoData);
+              photoMsg.textContent = T.photo_ok.replace('{kb}', Math.round(blob.size / 1024));
+              photoBusy = false;
+            };
+            fr.onerror = function(){ decodeFail(); };
+            fr.readAsDataURL(blob);
+          }, 'image/webp', q);
+        })();
+      } catch (err) { URL.revokeObjectURL(url); decodeFail(); }
+    };
+    img.onerror = function(){ URL.revokeObjectURL(url); decodeFail(); };
+    img.src = url;
+  }
+  photoEl.addEventListener('change', function(){
+    var f = photoEl.files && photoEl.files[0];
+    if (!f) { photoBusy = false; photoReset(T.photo_hint); return; }
+    processPhoto(f);
+  });
+  function done(m){ btn.disabled = false; btn.textContent = T.submit; msg.textContent = m; }
   form.addEventListener('submit', function(e){
     e.preventDefault();
     var comment = document.getElementById('rv-comment').value.trim();
     var name = document.getElementById('rv-name').value.trim();
     var hp = document.getElementById('rv-web').value;
-    if (!rating) { msg.textContent = '请先点星星选一个评分。'; return; }
-    if (comment.length < 4) { msg.textContent = '评价内容太短了，请多写几个字。'; return; }
-    if (comment.length > LIMIT) { msg.textContent = '评价最多 ' + LIMIT + ' 字，请删掉一些再提交。'; return; }
-    btn.disabled = true;
-    btn.textContent = '正在提交…';
-    msg.textContent = '';
+    if (!rating) { msg.textContent = T.need_rating; return; }
+    if (comment.length < 4) { msg.textContent = T.too_short; return; }
+    if (comment.length > LIMIT) { msg.textContent = T.too_long; return; }
+    if (!tourEl.value) { msg.textContent = T.need_tour; return; }
+    if (!consentEl.checked) { msg.textContent = T.need_consent; return; }
+    if (photoBusy) { msg.textContent = T.photo_wait; return; }
+    btn.disabled = true; btn.textContent = T.sending; msg.textContent = '';
+    var payload = {
+      name: name, rating: rating, comment: comment, tour: tourEl.value,
+      consent: true, website: hp, photo: photoData || ''
+    };
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = setTimeout(function(){ if (ctrl) { try { ctrl.abort(); } catch (e) {} } }, 8000);
     fetch(API, {
       method: 'POST',
       headers: {'Content-Type':'application/json'},
-      body: JSON.stringify({name: name, rating: rating, comment: comment, website: hp})
+      body: JSON.stringify(payload),
+      signal: ctrl ? ctrl.signal : undefined
     }).then(function(r){ return r.json().then(function(d){ return {ok: r.ok, d: d}; }); })
       .then(function(res){
-        btn.disabled = false;
-        btn.textContent = '提交评价';
-        if (res.ok && res.d.ok) {
-          msg.textContent = '谢谢您！评价已经收到，已经显示在下面的列表里。';
-          form.reset();
-          setRating(0);
-          updateChars();
-          load();
-        } else if (res.d && res.d.error === 'rate') {
-          msg.textContent = '提交太频繁了，请过一会儿再试。';
-        } else if (res.d && res.d.error === 'short') {
-          msg.textContent = '评价内容太短了，请多写几个字。';
-        } else if (res.d && res.d.error === 'long') {
-          msg.textContent = '评价最多 ' + LIMIT + ' 字，请删掉一些再提交。';
-        } else {
-          msg.textContent = '提交没有成功，请稍后再试，或通过 WhatsApp 联系我们。';
-        }
+        clearTimeout(timer);
+        var er = (res.d && res.d.error) || '';
+        if (res.ok && res.d && res.d.ok) {
+          done(T.sent);
+          form.reset(); setRating(0); updateChars();
+          photoBusy = false; photoReset(T.photo_hint);
+        } else if (er === 'rate') { done(T.rate); }
+        else if (er === 'long') { done(T.too_long); }
+        else if (er === 'short') { done(T.too_short); }
+        else if (er === 'photo_type') { done(T.photo_type); }
+        else if (er === 'photo_big') { done(T.photo_big); }
+        else if (er === 'consent') { done(T.need_consent); }
+        else if (er === 'tour') { done(T.need_tour); }
+        else { done(T.fail); }
       })
-      .catch(function(){
-        btn.disabled = false;
-        btn.textContent = '提交评价';
-        msg.textContent = '网络好像不通，请稍后再试，或通过 WhatsApp 联系我们。';
-      });
+      .catch(function(){ clearTimeout(timer); done(T.fail); });
   });
   load();
 })();
+
 </script>
 </body>
 </html>
