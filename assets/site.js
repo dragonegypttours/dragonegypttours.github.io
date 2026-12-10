@@ -120,4 +120,16 @@
       window.open('https://wa.me/201092015849?text=' + encodeURIComponent(body()), '_blank');
     });
   }
+
+  var abuSimbel = (function () {
+    var sel = document.getElementById('service');
+    if (!sel) return;
+    var f = sel.form || document.getElementById('enquiry');
+    var zh = f && f.getAttribute('data-lang') === 'zh';
+    var v = zh ? '阿布辛贝一日游' : 'Abu Simbel day trip';
+    for (var i = 0; i < sel.options.length; i++) { if (sel.options[i].value === v) return; }
+    var o = document.createElement('option');
+    o.value = v; o.textContent = v;
+    sel.appendChild(o);
+  })();
 })();
