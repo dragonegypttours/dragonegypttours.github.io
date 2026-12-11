@@ -1,4 +1,16 @@
 User-agent: *
 Allow: /
+Disallow: /api/admin
+Disallow: /admin
+
+User-agent: Baiduspider
+Allow: /
+Disallow: /api/admin
+Disallow: /admin
+
+User-agent: Baiduspider-render
+Allow: /
+Disallow: /api/admin
+Disallow: /admin
 
 Sitemap: https://dragonegypttours.com/sitemap.xml
