@@ -190,3 +190,16 @@ details.faq p{margin:0 0 14px;color:var(--muted)}
 .review cite{font-style:normal;font-weight:600;color:var(--gold-dk);font-size:.92rem}
 .btn.ghost{border:2px solid #b8862b;background:#fff;color:#6f4f10}
 .btn.ghost:hover{background:#f1e9d8}
+
+/* v4: photos are real files now, not base64 inside the CSS */
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center bottom;z-index:0}
+.hero .hero-in{z-index:2}
+.hero::before{z-index:1}
+.cardphoto img{display:block;width:100%;height:100%;object-fit:cover;border-radius:12px}
+.cardphoto.p4 img{object-position:center 88%}
+.tgal .g{display:block;width:100%;height:100%;object-fit:cover}
+.dest .dp{display:block;width:100%;height:100%;object-fit:cover}
+.page-hero{position:relative;overflow:hidden}
+.page-hero .wrap{position:relative;z-index:2}
+.ph-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;z-index:0}
+@media (max-width:720px){.tgal .g{height:auto;aspect-ratio:3/2}}
