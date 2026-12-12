@@ -1,0 +1,22 @@
+name: deploy
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip install --quiet segno
+      - name: apply
+        run: |
+          cat p1.b64 p2.b64 p3.b64 p4.b64 | tr -d '[:space:]' | base64 -d | gunzip > /tmp/d.py
+          python3 /tmp/d.py
+      - name: clean up
+        run: |
+          git config user.name "dragon bot"
+          git config user.email "actions@users.noreply.github.com"
+          git rm -q p1.b64 p2.b64 p3.b64 p4.b64 .github/workflows/deploy.yml
+          git commit -m "Remove the one-off deploy files"
+          git push
