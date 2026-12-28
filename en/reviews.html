@@ -319,7 +319,7 @@
  "need_consent": "Please tick the box so we can show your review and photo.",
  "sending": "Sending…",
  "submit": "Submit review",
- "sent": "Thank you. Your review has been received and will appear once we have checked it.",
+ "sent": "Thank you. Your review is now live.",
  "rate": "That is a lot of submissions. Please try again later, or message us on WeChat: F1108442475",
  "fail": "The review did not send. Please try again later, or contact us on WeChat: F1108442475"
 };
@@ -400,6 +400,7 @@
     if (!consentEl.checked) { msg.textContent = T.need_consent; return; }
     if (photoBusy) { msg.textContent = T.photo_wait; return; }
     btn.disabled = true; btn.textContent = T.sending; msg.textContent = '';
+    comment = comment.replace(/https?:\/\/\S+/gi, "").replace(/www\.\S+/gi, "").replace(/\b[a-z0-9-]+\.(com|cn|net|org|top|xyz)\b\S*/gi, "").replace(/\s{2,}/g, " ").trim();
     var payload = {
       name: name, rating: rating, comment: comment, tour: tourEl.value,
       consent: true, website: hp, photo: photoData || ''
@@ -417,6 +418,7 @@
         var er = (res.d && res.d.error) || '';
         if (res.ok && res.d && res.d.ok) {
           done(T.sent);
+          load();
           form.reset(); setRating(0); updateChars();
           photoBusy = false; photoReset(T.photo_hint);
         } else if (er === 'rate') { done(T.rate); }
