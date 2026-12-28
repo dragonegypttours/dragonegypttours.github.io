@@ -217,7 +217,7 @@
   function setRating(n){
     rating = n;
     for (var k = 0; k < btns.length; k++) {
-      btns[k].classList.toggle('on', k < n);XYZ
+      btns[k].classList.toggle('on', k < n);
       btns[k].setAttribute('aria-checked', (k + 1) === n ? 'true' : 'false');
     }
     txt.textContent = n ? labels[n] : '请点星星打分';
@@ -319,7 +319,7 @@
  "need_consent": "请勾选同意，我们才会显示您的评价和照片。",
  "sending": "正在提交…",
  "submit": "提交评价",
- "sent": "谢谢您！评价已经收到，审核通过后会显示在页面上。",
+ "sent": "谢谢您！评价已经发布，感谢您的分享。",
  "rate": "提交太频繁了，请过一会儿再试，或直接加微信：F1108442475",
  "fail": "提交没有成功，请稍后再试，或加微信联系我们：F1108442475"
 };
@@ -400,6 +400,7 @@
     if (!consentEl.checked) { msg.textContent = T.need_consent; return; }
     if (photoBusy) { msg.textContent = T.photo_wait; return; }
     btn.disabled = true; btn.textContent = T.sending; msg.textContent = '';
+    comment = comment.replace(/https?:\/\/\S+/gi, "").replace(/www\.\S+/gi, "").replace(/\b[a-z0-9-]+\.(com|cn|net|org|top|xyz)\b\S*/gi, "").replace(/\s{2,}/g, " ").trim();
     var payload = {
       name: name, rating: rating, comment: comment, tour: tourEl.value,
       consent: true, website: hp, photo: photoData || ''
@@ -417,6 +418,7 @@
         var er = (res.d && res.d.error) || '';
         if (res.ok && res.d && res.d.ok) {
           done(T.sent);
+          load();
           form.reset(); setRating(0); updateChars();
           photoBusy = false; photoReset(T.photo_hint);
         } else if (er === 'rate') { done(T.rate); }
