@@ -217,7 +217,7 @@
   function setRating(n){
     rating = n;
     for (var k = 0; k < btns.length; k++) {
-      btns[k].classList.toggle('on', k < n);X
+      btns[k].classList.toggle('on', k < n);XY
       btns[k].setAttribute('aria-checked', (k + 1) === n ? 'true' : 'false');
     }
     txt.textContent = n ? labels[n] : '请点星星打分';
