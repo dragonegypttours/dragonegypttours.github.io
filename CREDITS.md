@@ -1,0 +1,29 @@
+# Image credits / 图片版权
+
+Stock photographs used on dragonegypttours.com. All files here are from Pexels under the
+Pexels License (https://www.pexels.com/license/): free to use, including commercially,
+no attribution required. We credit the photographer anyway, and the licence is recorded
+so the position is auditable.
+
+Photos taken by Mahmoud Mansour and his guests are NOT listed here; those are his own
+material and carry his own rights.
+
+| File in repo | Photographer | Source page | Licence | Used on |
+| --- | --- | --- | --- | --- |
+| images/stock/hero-giza-sunset.webp | Sefa Demirtaş | https://www.pexels.com/photo/38290618/ | Pexels License | Home page hero (zh + en) |
+| images/stock/airport-terminal.webp | Mochammad Algi | https://www.pexels.com/photo/4461192/ | Pexels License | Home and Tours card: airport meet & greet |
+| images/stock/group-tour-guide.webp | Bengz S | https://www.pexels.com/photo/33408741/ | Pexels License | Group tours page (photo under the intro) |
+| images/stock/alexandria-qaitbay.webp | Muhammed Fatih Beki | https://www.pexels.com/photo/36876676/ | Pexels License | Tours card: Alexandria full day |
+| images/stock/alexandria-citadel.webp | Moaz Ahmed Kamel | https://www.pexels.com/photo/25323286/ | Pexels License | Home page: places strip, Alexandria |
+| images/stock/nile-felucca.webp | ENGY NAGUIB | https://www.pexels.com/photo/39534628/ | Pexels License | Home page: places strip, the Nile |
+| images/stock/night-nile-felucca.webp | Abd Ulrahman Mohamed | https://www.pexels.com/photo/38155197/ | Pexels License | Home and Tours card: night tour and Nile evening |
+| images/stock/luxor-balloon.webp | Diego F. Parra | https://www.pexels.com/photo/15188096/ | Pexels License | Home and Tours card: Luxor hot air balloon |
+| images/stock/sphinx-giza.webp | Denitsa Kireva | https://www.pexels.com/photo/15272091/ | Pexels License | Home page: places strip, the Sphinx |
+| images/stock/giza-pyramids-wide.webp | Matheus De Moraes Gugelmim | https://www.pexels.com/photo/20284254/ | Pexels License | Home page: places strip, Giza pyramids |
+
+Every entry above was checked against its own Pexels page: the page states the licence as
+"Free", the photographer name is the one shown on the page, and the photo's subject matches
+the caption we put on it (Giza pyramids, the Sphinx, the Citadel of Qaitbay in Alexandria,
+feluccas on the Nile, balloons over Luxor).
+
+If any photo is replaced, update this table in the same commit.
