@@ -27,3 +27,16 @@ the caption we put on it (Giza pyramids, the Sphinx, the Citadel of Qaitbay in A
 feluccas on the Nile, balloons over Luxor).
 
 If any photo is replaced, update this table in the same commit.
+
+## His own photos
+
+Photos taken by Mahmoud or supplied by him. No stock licence applies; they are his, and
+he has confirmed ownership of each.
+
+| File | What it shows | Where it is used |
+| --- | --- | --- |
+| images/cars/hiace-airport.webp | His Toyota Hiace at Cairo airport with guests and luggage | Home and services airport cards, car hub, Egypt and Cairo car pages |
+| images/cars/interior.webp | Inside the Hiace, seats and aisle | Car hub, small photo under the fleet shots |
+| images/hero/petra-hero-his.webp | The Treasury at Petra, framed by the rock arch, taken by him | Petra day trip page, Chinese and English, as the page hero |
+
+If any of these is replaced, update this table in the same commit.
