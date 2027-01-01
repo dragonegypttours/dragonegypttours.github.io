@@ -42,5 +42,8 @@ he has confirmed ownership of each.
 | images/hero/glass-child.webp | A child at the glass window, watching the diver | Glass boat page, Chinese and English, photo section |
 | images/hero/glass-inside.webp | The glass hull seen from underwater, guests at the windows | Glass boat page, Chinese and English, photo section |
 | images/hero/glass-snorkel.webp | Snorkellers in the water, seen from the deck | Glass boat page, Chinese and English, photo section |
+| images/hero/petra-ledge.webp | A guest on the rock ledge in front of the Treasury | Petra day trip page, Chinese and English, photo section |
+| images/hero/petra-rug.webp | A guest seated on a rug looking towards the Treasury | Petra day trip page, Chinese and English, photo section |
+| images/hero/petra-monastery.webp | The Monastery (Al-Deir) facade | Petra day trip page, Chinese and English, photo section |
 
 If any of these is replaced, update this table in the same commit.
