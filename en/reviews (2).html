@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guest reviews | Dragon Egypt Tours</title>
+<meta name="description" content="The Dragon Egypt Tours reviews page: visitors rate the tours and leave a few lines here. You can add yours too.">
+<meta name="keywords" content="guest reviews,dragon egypt tours reviews,traveller feedback">
+<link rel="canonical" href="https://dragonegypttours.com/en/reviews.html">
+<link rel="alternate" hreflang="zh-CN" href="https://dragonegypttours.com/reviews.html">
+<link rel="alternate" hreflang="en" href="https://dragonegypttours.com/en/reviews.html">
+<link rel="alternate" hreflang="x-default" href="https://dragonegypttours.com/en/reviews.html">
+<meta property="og:title" content="Guest reviews | Dragon Egypt Tours">
+<meta property="og:description" content="Ratings and comments left by visitors on this page. You can add yours too.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://dragonegypttours.com/og/default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guest reviews of Dragon Egypt Tours">
+<meta property="og:url" content="https://dragonegypttours.com/en/reviews.html">
+<meta property="og:site_name" content="Dragon Egypt Tours">
+<meta property="og:locale" content="en_US">
+<link rel="stylesheet" href="/assets/site.css?v=3">
+<style>
+.stars{display:flex;gap:4px;align-items:center}
+.stars button{background:none;border:0;padding:0 2px;font-size:2.1rem;line-height:1;cursor:pointer;color:#d8cdb4;transition:color .12s}
+.stars button.on{color:var(--gold)}
+.stars .txt{margin-left:8px;color:var(--muted);font-size:.9rem}
+.rv-list{display:grid;gap:14px;margin:18px 0 0}
+.rv{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.rv .top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.rv .who{font-weight:600}
+.rv .when{color:var(--muted);font-size:.85rem}
+.rv .st{color:var(--gold);letter-spacing:3px;font-size:1.05rem}
+.rv .st i{color:#e2d8c1;font-style:normal}
+.rv p{margin:8px 0 0;white-space:pre-wrap;word-break:break-word}
+.rv .shot{display:block;margin:12px 0 0;padding:0;border:0;background:none;line-height:0;cursor:zoom-in}
+.rv .shot img{display:block;width:104px;height:104px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+.rv-lb{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;background:rgba(24,19,9,.88);padding:16px}
+.rv-lb.open{display:flex}
+.rv-lb img{max-width:min(1100px,96vw);max-height:86vh;width:auto;height:auto;border-radius:10px}
+.rv-lb .x{position:absolute;top:12px;right:14px;width:42px;height:42px;border:0;border-radius:999px;background:rgba(255,255,255,.94);color:#241d0e;font-size:24px;line-height:1;cursor:pointer}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  #review-form select{width:100%;font:inherit;padding:12px;border:1px solid #ddd;border-radius:12px;background:#fff;color:inherit}
+  #review-form input[type=file]{font:inherit;padding:10px 0;max-width:100%}
+  .consent{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.5}
+  .consent input{margin-top:3px;width:20px;height:20px;flex:0 0 auto}
+  .photo-prev{margin-top:10px}
+  .photo-prev img{width:96px;height:96px;object-fit:cover;border-radius:12px;border:1px solid #ddd}
+</style>
+</head>
+<body>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="/en/"><span class="mark">DE</span><span class="bt">Dragon Egypt Tours</span></a>
+    <button class="toggle" aria-label="Menu">☰</button>
+    <nav class="nav"><a href="/en/">Home</a><a href="/en/services.html">Tours</a><a href="/en/chinese-guide.html">Guides</a><a href="/en/about.html">About</a><a href="/en/faq.html">FAQ</a><a href="/en/contact.html">Contact</a><a class="lang" href="/reviews.html">中文</a></nav>
+  </div>
+</header>
+
+<div class="page-hero"><div class="wrap"><h1>Guest reviews</h1><p>This page is open to every visitor: rate Dragon Egypt Tours, write a few lines, and read what others said. Comments are written by visitors themselves and we do not edit them.</p></div></div>
+
+<section style="padding-top:26px;padding-bottom:0"><div class="wrap">
+  <div class="card" style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;max-width:680px;border:2px solid var(--gold)">
+    <img src="/assets/qr-reviews.svg" alt="QR code for this reviews page" width="140" height="140" style="width:140px;height:140px;flex:none;background:#fff">
+    <div>
+      <b style="font-size:1.05rem">Scan this with your phone camera</b>
+      <p class="hint" style="margin:8px 0 0">It opens this reviews page, where you can leave your own review and read what other visitors said.</p>
+    </div>
+  </div>
+</div></section>
+
+
+<section><div class="wrap">
+  <div class="two" style="align-items:start;grid-template-columns:1.15fr .85fr">
+    <div class="form">
+      <h2 style="margin:0 0 6px">Write your review</h2>
+      <p class="hint" style="margin:0 0 18px">Pick a star rating, write a few lines, and we check it before it shows on this page. The name is optional.</p>
+      <form id="review-form" novalidate>
+        <div class="field">
+          <label>Your rating</label>
+          <div class="stars" id="stars" role="radiogroup" aria-label="Your rating"></div>
+        </div>
+        <div class="field">
+          <label for="rv-name">Your name (optional)</label>
+          <input id="rv-name" name="name" type="text" maxlength="24" placeholder="e.g. Sarah" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="rv-tour">Which tour did you join</label>
+          <select id="rv-tour" name="tour">
+            <option value="">Choose your tour</option>
+            <option value="luxor-hot-air-balloon">Luxor hot air balloon</option>
+            <option value="pyramids-grand-egyptian-museum">Pyramids &amp; Grand Egyptian Museum</option>
+            <option value="pyramids-egyptian-museum">Pyramids, Sphinx &amp; Egyptian Museum</option>
+            <option value="saqqara-memphis-dahshur">Saqqara, Memphis &amp; Dahshur</option>
+            <option value="islamic-coptic-cairo">Islamic &amp; Coptic Cairo</option>
+            <option value="night-nile">Night tour &amp; Nile views</option>
+            <option value="alexandria-day">Alexandria day trip</option>
+            <option value="airport-transfers">Airport transfers</option>
+            <option value="other">Other / not decided</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="rv-comment">Your review</label>
+          <textarea id="rv-comment" name="comment" rows="5" maxlength="1000" placeholder="How was the itinerary, the guide, the pickups, the timing?" required></textarea>
+          <div class="hint" id="rv-chars" style="margin-top:6px;text-align:right">0 / 1000</div>
+        </div>
+        <div class="field">
+          <label for="rv-photo">Photo (optional, one photo)</label>
+          <input id="rv-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif">
+          <div class="hint" id="rv-photo-msg">JPG, PNG or WebP. It is resized to under 200 KB automatically.</div>
+          <div class="photo-prev" id="rv-photo-prev"></div>
+        </div>
+        <div class="field">
+          <label class="consent"><input id="rv-consent" type="checkbox"> I agree to show my review and photo on the site.</label>
+        </div>
+        <div class="hp" aria-hidden="true">
+          <label for="rv-web">Website</label>
+          <input id="rv-web" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <div class="btn-row">
+          <button class="btn" type="submit" id="rv-submit">Submit review</button>
+        </div>
+        <p class="hint" id="rv-msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+    <div class="card">
+      <h2>About the reviews</h2>
+      <p>Ratings and comments here are written by visitors on this page. We do not write them for anyone and we do not change what they say. Comments appear on this page the moment they are submitted; we only hide one if the content is unsuitable.</p>
+      <p style="margin-top:12px">Want to ask something first?</p>
+      <ul class="contact-list">
+        <li><div><b>WhatsApp / Phone</b><a href="/go/wa">+20 109 201 5849</a></div></li>
+        <li><div><b>WeChat</b>ID: <span class="sel">F1108442475</span></div></li>
+        <li><div><b>Email</b><a href="mailto:dragonegypt.tours@gmail.com">dragonegypt.tours@gmail.com</a></div></li>
+      </ul>
+      <p style="margin-top:16px"><a class="btn ghost" href="/en/contact.html">Contact us</a></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2 style="margin-bottom:4px">What visitors say</h2>
+  <p class="hint" style="margin-top:0" id="rv-count">22 reviews</p>
+  <div class="rv-list" id="rv-list"><div class="rv"><div class="top"><span class="who">張小姐</span><span class="st">★★★★★</span><span class="when">2026-12-30</span></div><p>導遊Aslan講解大埃及博物館非常好，非常詳細介紹埃及歷史，很有禮貌，中文非常好，非常推薦。</p></div><div class="rv"><div class="top"><span class="who">Yuumi</span><span class="st">★★★★★</span><span class="when">2026-12-30</span></div><p>今天我们全家都非常满意。欧导游很专业，也很耐心，孩子们也很喜欢他。辛苦了，希望明天还能安排他继续带我们游玩，谢谢！</p></div><div class="rv"><div class="top"><span class="who">MasterK</span><span class="st">★★★★★</span><span class="when">2026-12-29</span></div><p>欧导谢谢讲解，非常的专业有营养👍</p></div><div class="rv"><div class="top"><span class="who">奥本海默</span><span class="st">★★★★★</span><span class="when">2026-12-29</span></div><p>谢谢 导游非常认真负责 欧导</p></div><div class="rv"><div class="top"><span class="who">菁菁</span><span class="st">★★★★★</span><span class="when">2026-12-29</span></div><p>讲解结束，欧导非常棒，每个展厅都有讲解到，还送了我们纪念币，谢谢大家，辛苦了！🌹🌹🌹</p></div><div class="rv"><div class="top"><span class="who">John lee</span><span class="st">★★★★★</span><span class="when">2026-12-28</span></div><p>@欧导 感谢欧导，全程讲解还是非常详细精彩的❤️</p></div><div class="rv"><div class="top"><span class="who">罗</span><span class="st">★★★★★</span><span class="when">2026-12-10</span></div><p>非常的好</p></div><div class="rv"><div class="top"><span class="who">Anonymous visitor</span><span class="st">★★★★★</span><span class="when">2026-12-09</span></div><p>导游很好</p></div><div class="rv"><div class="top"><span class="who">王女士</span><span class="st">★★★★★</span><span class="when">2026-12-09</span></div><p>导游和司机非常好，很亲切</p></div><div class="rv"><div class="top"><span class="who">林</span><span class="st">★★★★★</span><span class="when">2026-12-09</span></div><p>钟灵均 導遊 很用心講解 也不怕麻煩幫忙拍照</p></div><div class="rv"><div class="top"><span class="who">林</span><span class="st">★★★★★</span><span class="when">2026-12-09</span></div><p>導遊很用心 也會幫忙拍照</p></div><div class="rv"><div class="top"><span class="who">Anonymous visitor</span><span class="st">★★★★★</span><span class="when">2026-12-09</span></div><p>田亮很会拍照的讲解老师</p></div><div class="rv"><div class="top"><span class="who">何</span><span class="st">★★★★★</span><span class="when">2026-12-09</span></div><p>田亮导游讲地非常细致耐心</p></div><div class="rv"><div class="top"><span class="who">陈女士</span><span class="st">★★★★★</span><span class="when">2026-12-09</span></div><p>导游讲解非常好，而且很热情，对我们回答的问题也很细心，非常喜欢这个导游</p></div><div class="rv"><div class="top"><span class="who">洋洋</span><span class="st">★★★★★</span><span class="when">2026-12-08</span></div><p>这次参观大埃及博物馆（GEM），真的要特别感谢欧导游，让我们的整个行程体验感直接拉满！ 我们一行人中有长辈老人，对讲解的节奏和清晰度要求比较高。欧导全程非常有耐心，主动放慢脚步，并不时确认大家有没有听懂，照顾得无微不至。 他的讲解内容非常扎实，绝不是走马观花的表面介绍，而是从宏观的历史背景，到微观的文物细节，再到深层的文化寓意和趣味故事，层层递进、逻辑清晰，听起来引人入胜、一点也不觉得累。同时，他的风格幽默风趣，巧妙穿插了许多轻松的小笑话，把长辈们也逗得开开心心，全场气氛活跃、绝无冷场。 最让人印象深刻的是他的中文极其纯正自然，表达流畅地道，完全没有任何沟通障碍，对中国游客超级友好！此外，他的专业知识储备非常深厚，无论是宏大的法老历史、神秘的木乃伊，还是文物背后的考古发现，真正做到“问什么答什么”，让人感到格外专业和安心。 在费用方面也非常公道透明，没有任何隐形消费或临</p></div><div class="rv"><div class="top"><span class="who">lyly</span><span class="st">★★★★★</span><span class="when">2026-12-08</span></div><p>these one of my beautiful trip ever thanks</p></div><div class="rv"><div class="top"><span class="who">乔冰清</span></div><p>Hello Dragon Egypt, we are back in China and hope to visit Cairo again when we can. Thank you for your commentary at the Grand Egyptian Museum!</p></div><div class="rv"><div class="top"><span class="who">方哲伊</span></div><p>Thank you, guide Ou! The whole day went smoothly, and your commentary was professional, lively and interesting. Thank you too for your patience and care all day. Everyone in the group was well looked after. Next time we come to Egypt we will recommend you and the agency to our friends.</p></div><div class="rv"><div class="top"><span class="who">CC</span></div><p>Guide Ou&#x27;s commentary today was really excellent. I would strongly recommend him to anyone, and thank you so much for the warm welcome! The best guide. Looking forward to your Xiaohongshu - I will go and like and share it, haha.</p></div><div class="rv"><div class="top"><span class="who">Nluc</span></div><p>Guide Ou is very approachable, he explains things carefully and is responsible, and he planned the time well. Communicating in Chinese was easy the whole way, and he answered our questions as far as he could. Very satisfied. He even gave us two coins at the end, for peace and for wealth. Thumbs up.</p></div><div class="rv"><div class="top"><span class="who">June Leo</span></div><p>Special thanks to guide Ou. Your warmth, professionalism and patience really moved us. Absolutely five stars.</p></div><div class="rv"><div class="top"><span class="who">匿名游客</span></div><p>Thanks to guide Xie for introducing us to guide Ou. Guide Ou is really great, his commentary is incredibly thorough, he is patient and thoughtful, and his character is genuinely good. Thank you for your hard work.</p></div></div>
+  <figure style="margin:26px 0 0;background:#fbf6ea;border:1px solid #e3d7bd;border-left:4px solid var(--gold);border-radius:14px;padding:18px 20px;display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap">
+    <a href="/images/tours/wechat-john-lee-2026-12-28.fc4086c9.webp" target="_blank" rel="noopener" title="查看原图 / open full size" style="flex:none;line-height:0"><img src="/images/tours/wechat-john-lee-2026-12-28.fc4086c9.webp" width="340" height="418" alt="Screenshot of John Lee's WeChat message" loading="lazy" decoding="async" style="width:340px;max-width:100%;height:auto;border-radius:10px;border:1px solid #e0d3b8;display:block"></a>
+    <div>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:6px">
+        <span style="font-size:.78rem;letter-spacing:.06em;color:#8a6a2f;background:#f2e7cf;border-radius:999px;padding:3px 10px">What our guests say</span>
+        <span style="font-size:.78rem;color:var(--muted)">WeChat message</span>
+      </div>
+      <blockquote style="margin:0;font-size:1.02rem;line-height:1.7">感谢欧导，全程讲解还是非常详细精彩的</blockquote>
+      <p style="margin:6px 0 0;color:var(--muted);font-size:.95rem;line-height:1.6">Thank you, guide Ou. The commentary was detailed and excellent throughout.</p>
+      <figcaption style="margin-top:8px;color:var(--muted);font-size:.9rem">John Lee · Grand Egyptian Museum · 2026-12-28</figcaption>
+    </div>
+  </figure>
+    <figure style="margin:18px 0 0;background:#fbf6ea;border:1px solid #e3d7bd;border-left:4px solid var(--gold);border-radius:14px;padding:18px 20px;display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap">
+    <a href="/images/tours/wechat-wang-meng-luxor-hurghada-13-seat.9b6ac60c.webp" target="_blank" rel="noopener" title="Open full size" style="flex:none;line-height:0"><img src="/images/tours/wechat-wang-meng-luxor-hurghada-13-seat.9b6ac60c.webp" width="300" height="586" alt="Screenshot of the guest's WeChat message: 13-seat HiAce, Luxor to Hurghada" loading="lazy" decoding="async" style="width:300px;max-width:100%;height:auto;border-radius:10px;border:1px solid #e0d3b8;display:block"></a>
+    <div style="flex:1 1 320px;min-width:280px">
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:6px">
+        <span style="font-size:.78rem;letter-spacing:.06em;color:#8a6a2f;background:#f2e7cf;border-radius:999px;padding:3px 10px">WeChat message</span>
+        <span style="font-size:.78rem;color:var(--muted)">Transfer proof</span>
+      </div>
+      <p style="margin:0 0 8px;font-weight:600">Nile cruise · Abu Simbel · Luxor West Bank · 13-seat HiAce to Hurghada</p>
+      <p style="margin:0 0 10px;font-size:1rem;line-height:1.7">Our cruise guests first took our Abu Simbel day trip. In Luxor the next day they had the car for 8 hours on the West Bank (Valley of the Kings, Hatshepsut's Temple, Colossi of Memnon), then a 13-seat HiAce transfer to Hurghada.</p>
+      <blockquote style="margin:0;font-size:1rem;line-height:1.7">尾款已付 … 已经抵达红海酒店 (balance paid … arrived at the Red Sea hotel)</blockquote>
+    </div>
+  </figure>
+
+  <style>
+.wx-wall{margin:22px 0 8px}
+.wx-feat{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.wx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:14px}
+.wx-card{margin:0;background:#fff;border:1px solid #e0d3b8;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.wx-card a{display:block;line-height:0;background:#f6f1e6}
+.wx-card img{width:100%;height:auto;display:block;max-height:320px;object-fit:cover;object-position:top}
+.wx-big{flex:1 1 210px;max-width:260px}
+.wx-big img{max-height:460px}
+.wx-card figcaption{padding:8px 10px 10px;display:flex;flex-direction:column;gap:4px}
+.wx-tag{font-size:.72rem;letter-spacing:.05em;color:#8a6a2f;background:#f2e7cf;border-radius:999px;padding:2px 8px;align-self:flex-start}
+.wx-cap{font-size:.86rem;line-height:1.45;color:#5c5449}
+@media (max-width:520px){.wx-grid{grid-template-columns:repeat(2,1fr);gap:10px}.wx-big{max-width:none;flex:1 1 45%}.wx-big img{max-height:300px}.wx-card img{max-height:240px}}
+</style>
+<div class="wx-wall" id="wechat-wall">
+  <h2 style="margin:26px 0 6px">What guests write to us on WeChat</h2>
+  <p style="margin:0 0 4px;font-size:1rem;line-height:1.7">Screenshots of what guests sent us on WeChat, kept as they wrote them. Phone numbers in the screenshots are hidden.</p>
+  <div class="wx-feat">
+      <figure class="wx-card wx-big">
+        <a href="/images/tours/wechat-cc-guide-praise.b143860d.webp" target="_blank" rel="noopener" title="查看原图 / open full size"><img src="/images/tours/wechat-cc-guide-praise.b143860d.webp" width="655" height="1280" alt="Screenshot of a guest's WeChat message: Group of 10 · guiding" loading="lazy" decoding="async"></a>
+        <figcaption><span class="wx-tag">WeChat message</span><span class="wx-cap">Group of 10 · guiding</span></figcaption>
+      </figure>
+      <figure class="wx-card wx-big">
+        <a href="/images/tours/wechat-zhan-nvshi-pyramids.d6c799b9.webp" target="_blank" rel="noopener" title="查看原图 / open full size"><img src="/images/tours/wechat-zhan-nvshi-pyramids.d6c799b9.webp" width="655" height="1280" alt="Screenshot of a guest's WeChat message: 18 Nov · Pyramids & Grand Museum" loading="lazy" decoding="async"></a>
+        <figcaption><span class="wx-tag">WeChat message</span><span class="wx-cap">18 Nov · Pyramids & Grand Museum</span></figcaption>
+      </figure>
+      <figure class="wx-card wx-big">
+        <a href="/images/tours/wechat-chencongshu-airport.b8329b27.webp" target="_blank" rel="noopener" title="查看原图 / open full size"><img src="/images/tours/wechat-chencongshu-airport.b8329b27.webp" width="655" height="1280" alt="Screenshot of a guest's WeChat message: 25 Aug arrival · 28 Aug airport run" loading="lazy" decoding="async"></a>
+        <figcaption><span class="wx-tag">WeChat message</span><span class="wx-cap">25 Aug arrival · 28 Aug airport run</span></figcaption>
+      </figure>
+  </div>
+  <div class="wx-grid">
+      <figure class="wx-card">
+        <a href="/images/tours/wechat-liuguangchun-driver.bcc88a90.webp" target="_blank" rel="noopener" title="查看原图 / open full size"><img src="/images/tours/wechat-liuguangchun-driver.bcc88a90.webp" width="655" height="1280" alt="Screenshot of a guest's WeChat message: 28 Aug · private car" loading="lazy" decoding="async"></a>
+        <figcaption><span class="wx-tag">WeChat message</span><span class="wx-cap">28 Aug · private car</span></figcaption>
+      </figure>
+      <figure class="wx-card">
+        <a href="/images/tours/wechat-teshoyan-five-star.fa92fb0d.webp" target="_blank" rel="noopener" title="查看原图 / open full size"><img src="/images/tours/wechat-teshoyan-five-star.fa92fb0d.webp" width="655" height="1280" alt="Screenshot of a guest's WeChat message: Direct message · five stars" loading="lazy" decoding="async"></a>
+        <figcaption><span class="wx-tag">WeChat message</span><span class="wx-cap">Direct message · five stars</span></figcaption>
+      </figure>
+      <figure class="wx-card">
+        <a href="/images/tours/wechat-jishi-hong-driver.53ab2b97.webp" target="_blank" rel="noopener" title="查看原图 / open full size"><img src="/images/tours/wechat-jishi-hong-driver.53ab2b97.webp" width="655" height="1280" alt="Screenshot of a guest's WeChat message: 18 Sep · Cairo, private car" loading="lazy" decoding="async"></a>
+        <figcaption><span class="wx-tag">WeChat message</span><span class="wx-cap">18 Sep · Cairo, private car</span></figcaption>
+      </figure>
+      <figure class="wx-card">
+        <a href="/images/tours/wechat-gong-ying-very-good.486c4562.webp" target="_blank" rel="noopener" title="查看原图 / open full size"><img src="/images/tours/wechat-gong-ying-very-good.486c4562.webp" width="655" height="1280" alt="Screenshot of a guest's WeChat message: 18 Sep · Cairo" loading="lazy" decoding="async"></a>
+        <figcaption><span class="wx-tag">WeChat message</span><span class="wx-cap">18 Sep · Cairo</span></figcaption>
+      </figure>
+      <figure class="wx-card">
+        <a href="/images/tours/wechat-liu-haochen-cairo.0ec117cd.webp" target="_blank" rel="noopener" title="查看原图 / open full size"><img src="/images/tours/wechat-liu-haochen-cairo.0ec117cd.webp" width="655" height="1280" alt="Screenshot of a guest's WeChat message: 28 Nov · Cairo" loading="lazy" decoding="async"></a>
+        <figcaption><span class="wx-tag">WeChat message</span><span class="wx-cap">28 Nov · Cairo</span></figcaption>
+      </figure>
+      <figure class="wx-card">
+        <a href="/images/tours/wechat-zheng-xin-happy.7aff5cc8.webp" target="_blank" rel="noopener" title="查看原图 / open full size"><img src="/images/tours/wechat-zheng-xin-happy.7aff5cc8.webp" width="655" height="1280" alt="Screenshot of a guest's WeChat message: 30 Oct · private car" loading="lazy" decoding="async"></a>
+        <figcaption><span class="wx-tag">WeChat message</span><span class="wx-cap">30 Oct · private car</span></figcaption>
+      </figure>
+      <figure class="wx-card">
+        <a href="/images/tours/wechat-ma-li-jiao-desert.70cf4dee.webp" target="_blank" rel="noopener" title="查看原图 / open full size"><img src="/images/tours/wechat-ma-li-jiao-desert.70cf4dee.webp" width="655" height="1280" alt="Screenshot of a guest's WeChat message: 30 Sep · sunset desert safari" loading="lazy" decoding="async"></a>
+        <figcaption><span class="wx-tag">WeChat message</span><span class="wx-cap">30 Sep · sunset desert safari</span></figcaption>
+      </figure>
+      <figure class="wx-card">
+        <a href="/images/tours/wechat-chen-jingyan-snorkel.9c1f8056.webp" target="_blank" rel="noopener" title="查看原图 / open full size"><img src="/images/tours/wechat-chen-jingyan-snorkel.9c1f8056.webp" width="655" height="1280" alt="Screenshot of a guest's WeChat message: 30 Sep · Orange Bay & snorkelling" loading="lazy" decoding="async"></a>
+        <figcaption><span class="wx-tag">WeChat message</span><span class="wx-cap">30 Sep · Orange Bay & snorkelling</span></figcaption>
+      </figure>
+      <figure class="wx-card">
+        <a href="/images/tours/wechat-lu-liping-balloon.06ac9dc6.webp" target="_blank" rel="noopener" title="查看原图 / open full size"><img src="/images/tours/wechat-lu-liping-balloon.06ac9dc6.webp" width="655" height="1280" alt="Screenshot of a guest's WeChat message: 27 Sep · Royal balloon" loading="lazy" decoding="async"></a>
+        <figcaption><span class="wx-tag">WeChat message</span><span class="wx-cap">27 Sep · Royal balloon</span></figcaption>
+      </figure>
+      <figure class="wx-card">
+        <a href="/images/tours/wechat-kou-guannan-guide.62e0bd74.webp" target="_blank" rel="noopener" title="查看原图 / open full size"><img src="/images/tours/wechat-kou-guannan-guide.62e0bd74.webp" width="655" height="1280" alt="Screenshot of a guest's WeChat message: Guiding" loading="lazy" decoding="async"></a>
+        <figcaption><span class="wx-tag">WeChat message</span><span class="wx-cap">Guiding</span></figcaption>
+      </figure>
+      <figure class="wx-card">
+        <a href="/images/tours/wechat-zhu-wenjun-sea.1fe71952.webp" target="_blank" rel="noopener" title="查看原图 / open full size"><img src="/images/tours/wechat-zhu-wenjun-sea.1fe71952.webp" width="655" height="1280" alt="Screenshot of a guest's WeChat message: 26 Sep · Red Sea" loading="lazy" decoding="async"></a>
+        <figcaption><span class="wx-tag">WeChat message</span><span class="wx-cap">26 Sep · Red Sea</span></figcaption>
+      </figure>
+      <figure class="wx-card">
+        <a href="/images/tours/wechat-yao-wenyi-thanks.c948df26.webp" target="_blank" rel="noopener" title="查看原图 / open full size"><img src="/images/tours/wechat-yao-wenyi-thanks.c948df26.webp" width="655" height="1280" alt="Screenshot of a guest's WeChat message: All good" loading="lazy" decoding="async"></a>
+        <figcaption><span class="wx-tag">WeChat message</span><span class="wx-cap">All good</span></figcaption>
+      </figure>
+      <figure class="wx-card">
+        <a href="/images/tours/wechat-xiaoxiaoxin-car.4dd91992.webp" target="_blank" rel="noopener" title="查看原图 / open full size"><img src="/images/tours/wechat-xiaoxiaoxin-car.4dd91992.webp" width="655" height="1280" alt="Screenshot of a guest's WeChat message: 25 Sep · private car" loading="lazy" decoding="async"></a>
+        <figcaption><span class="wx-tag">WeChat message</span><span class="wx-cap">25 Sep · private car</span></figcaption>
+      </figure>
+      <figure class="wx-card">
+        <a href="/images/tours/wechat-wang-xiang-desert.84cb3429.webp" target="_blank" rel="noopener" title="查看原图 / open full size"><img src="/images/tours/wechat-wang-xiang-desert.84cb3429.webp" width="655" height="1280" alt="Screenshot of a guest's WeChat message: 13 Sep · sunset desert safari" loading="lazy" decoding="async"></a>
+        <figcaption><span class="wx-tag">WeChat message</span><span class="wx-cap">13 Sep · sunset desert safari</span></figcaption>
+      </figure>
+  </div>
+</div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>Dragon Egypt Tours</h4>
+        <p style="margin:0">Private tours in Giza and Cairo with a Chinese-speaking licensed guide.</p>
+      </div>
+      <div><h4>Pages</h4><ul><li><a href="/en/">Home</a></li><li><a href="/en/services.html">Tours</a></li><li><a href="/en/about.html">About</a></li><li><a href="/en/faq.html">FAQ</a></li><li><a href="/en/contact.html">Contact</a></li><li><a href="/en/reviews.html">Reviews</a></li><li><a href="/en/privacy.html">Privacy</a></li><li><a href="/en/terms.html">Booking terms</a></li></ul></div>
+      <div><h4>Contact</h4><ul>
+        <li><a href="/go/wa">+20 109 201 5849</a></li>
+        <li><a href="mailto:dragonegypt.tours@gmail.com">dragonegypt.tours@gmail.com</a></li>
+        <li>WeChat: <span class="sel">F1108442475</span></li>
+      </ul></div>
+      <div><h4>Follow &amp; reviews</h4><ul>
+        <li><a href="https://www.instagram.com/dragonegypttours/" target="_blank" rel="noopener">Instagram @dragonegypttours</a></li>
+        <li><a href="https://www.tripadvisor.com/Attraction_Review-g294202-d34865122-Reviews-Dragon_Egypt_Tours-Giza_Giza_Governorate.html" target="_blank" rel="noopener">TripAdvisor listing</a></li>
+        <li><a href="https://share.google/B0YQkdOr0F6vLXi0i" target="_blank" rel="noopener">Google Maps listing</a></li>
+        <li><a href="https://www.youtube.com/@DragonEgyptTours" target="_blank" rel="noopener">YouTube channel</a></li>
+        <li>小红书 Xiaohongshu</li>
+      </ul></div>
+      <div><h4>Opening hours</h4><p style="margin:0">Saturday to Thursday, 8:00 to 20:00. Closed Friday.</p></div>
+    </div>
+    <div class="copy">© Dragon Egypt Tours, Giza, Egypt.</div>
+    <div style="margin-top:8px"><a href="/en/rate-us.html" style="color:inherit;opacity:.72;text-decoration:underline;font-size:13px">Rate us · QR codes</a> · <a href="https://g.page/r/CYUjXEQAaLI8EBM/review" target="_blank" rel="noopener" style="color:inherit;opacity:.72;text-decoration:underline;font-size:13px">Leave us a Google review</a></div>
+  </div>
+</footer>
+<div class="rv-lb" id="rv-lb" role="dialog" aria-modal="true" aria-label="Photo preview"><button type="button" class="x" id="rv-lb-x" aria-label="Close">×</button><img id="rv-lb-img" alt=""></div>
+<script src="/assets/site.js?v=3"></script>
+<script>
+(function(){
+  var API = '/api/reviews';
+  var form = document.getElementById('review-form');
+  var starsEl = document.getElementById('stars');
+  var msg = document.getElementById('rv-msg');
+  var listEl = document.getElementById('rv-list');
+  var countEl = document.getElementById('rv-count');
+  var btn = document.getElementById('rv-submit');
+  var commentEl = document.getElementById('rv-comment');
+  var charsEl = document.getElementById('rv-chars');
+  var LIMIT = 1000;
+  function updateChars(){
+    var n = commentEl.value.length;
+    if (n >= LIMIT) {
+      charsEl.textContent = n.toLocaleString('en-US') + ' / 1,000 - you have reached the limit, so no more text will be accepted.';
+      charsEl.style.color = '#b3261e';
+    } else {
+      charsEl.textContent = n.toLocaleString('en-US') + ' / 1,000';
+      charsEl.style.color = '';
+    }
+  }
+  commentEl.addEventListener('input', updateChars);
+  updateChars();
+  var rating = 0;
+  var labels = ['','Terrible','Poor','OK','Good','Excellent'];
+  var txt = document.createElement('span');
+  txt.className = 'txt';
+  starsEl.appendChild(txt);
+  var btns = [];
+  for (var i = 1; i <= 5; i++) {
+    (function(n){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('role','radio');
+      b.setAttribute('aria-checked','false');
+      b.setAttribute('aria-label', n + ' 星 ' + labels[n]);
+      b.textContent = '★';
+      b.addEventListener('click', function(){ setRating(n); });
+      starsEl.insertBefore(b, txt);
+      btns.push(b);
+    })(i);
+  }
+  function setRating(n){
+    rating = n;
+    for (var k = 0; k < btns.length; k++) {
+      btns[k].classList.toggle('on', k < n);
+      btns[k].setAttribute('aria-checked', (k + 1) === n ? 'true' : 'false');
+    }
+    txt.textContent = n ? labels[n] : 'Tap the stars to rate';
+    if (n) msg.textContent = '';
+  }
+  setRating(0);
+
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function stars(n){
+    var out = '';
+    for (var k = 1; k <= 5; k++) out += k <= n ? '★' : '<i>★</i>';
+    return out;
+  }
+  function fmtDate(s){
+    var d = new Date(s);
+    if (isNaN(d.getTime())) return '';
+    var p = function(x){ return x < 10 ? '0' + x : '' + x; };
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+  }
+  // Photos: put the image in the images/reviews/ folder, then map the review id to the file path.
+  // Reviews without a photo need no entry and show no photo. Example: 4: 'images/reviews/example.webp',
+  var PHOTOS = {
+    // 4: 'images/reviews/example.webp',
+  };
+  function photoPath(id){
+    var v = PHOTOS[id];
+    if (!v) return '';
+    v = String(v).trim();
+    v = v.replace(/^\/+/, '');
+    if (!/^images\/reviews\/[A-Za-z0-9._-]+$/.test(v)) return '';
+    return '/' + v;
+  }
+  function photoHtml(r){
+    var p = photoPath(r.id);
+    if (!p) return '';
+    return '<button type="button" class="shot" data-full="' + esc(p) + '" aria-label="View larger photo">'
+         + '<img src="' + esc(p) + '" alt="' + esc((r.name || 'Anonymous visitor') + ' photo') + '" width="104" height="104" loading="lazy" decoding="async"></button>';
+  }
+  var lb = document.getElementById('rv-lb');
+  var lbImg = document.getElementById('rv-lb-img');
+  function closeLb(){ lb.classList.remove('open'); lbImg.removeAttribute('src'); lbImg.setAttribute('alt', ''); }
+  listEl.addEventListener('click', function(e){
+    var t = e.target;
+    while (t && t !== listEl && !(t.classList && t.classList.contains('shot'))) t = t.parentNode;
+    if (!t || t === listEl) return;
+    var src = t.getAttribute('data-full');
+    if (!src) return;
+    var im = t.querySelector('img');
+    lbImg.setAttribute('src', src);
+    lbImg.setAttribute('alt', im ? im.getAttribute('alt') : '');
+    lb.classList.add('open');
+  });
+  lb.addEventListener('click', function(e){ if (e.target === lb || e.target.id === 'rv-lb-x') closeLb(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeLb(); });
+  function render(items){
+    if (!items.length) {
+      listEl.innerHTML = '<p class="hint">No reviews yet. You are welcome to be the first visitor to leave one.</p>';
+      countEl.textContent = '';
+      return;
+    }
+    var html = '';
+    for (var i = 0; i < items.length; i++) {
+      var r = items[i];
+      html += '<div class="rv"><div class="top"><span class="who">' + esc(r.name || 'Anonymous visitor') + '</span>'
+            + (r.rating ? '<span class="st">' + stars(r.rating) + '</span>' : '')
+            + (fmtDate(r.created_at) ? '<span class="when">' + esc(fmtDate(r.created_at)) + '</span>' : '') + '</div>'
+            + '<p>' + esc(r.comment_en || r.comment) + '</p>'
+            + photoHtml(r) + '</div>';
+    }
+    listEl.innerHTML = html;
+    countEl.textContent = items.length + (items.length === 1 ? ' review' : ' reviews');
+  }
+  function load(){
+    fetch(API, {headers: {'Accept':'application/json'}})
+      .then(function(r){ return r.json(); })
+      .then(function(d){ render((d && d.reviews) || []); })
+      .catch(function(){
+        if (listEl.querySelector('.rv')) return;
+        listEl.innerHTML = '<p class="hint">Reviews could not load right now. Please refresh the page, or contact us on WhatsApp.</p>';
+      });
+  }
+  var T = {
+ "photo_hint": "JPG, PNG or WebP. It is resized to under 200 KB automatically.",
+ "photo_working": "Preparing your photo…",
+ "photo_bigfile": "That photo is over 8 MB. Please choose a smaller one.",
+ "photo_type": "That file is not an image. Please choose a JPG or PNG.",
+ "photo_fail": "We could not open that photo (it may be HEIC). Please use JPG or PNG, or send it to us on WeChat: F1108442475",
+ "photo_big": "The photo is still too large after resizing. Please choose a smaller one.",
+ "photo_ok": "Photo ready ({kb} KB).",
+ "photo_wait": "The photo is still being prepared. One moment.",
+ "need_rating": "Please tap the stars to choose a rating.",
+ "too_short": "Your review is a little short. Please add a few more words.",
+ "too_long": "Reviews are limited to 1000 characters. Please shorten it.",
+ "need_tour": "Please choose which tour you joined.",
+ "need_consent": "Please tick the box so we can show your review and photo.",
+ "sending": "Sending…",
+ "submit": "Submit review",
+ "sent": "Thank you. Your review is now live.",
+ "rate": "That is a lot of submissions. Please try again later, or message us on WeChat: F1108442475",
+ "fail": "The review did not send. Please try again later, or contact us on WeChat: F1108442475"
+};
+  var MAXRAW = 8 * 1024 * 1024;
+  var photoEl = document.getElementById('rv-photo');
+  var photoMsg = document.getElementById('rv-photo-msg');
+  var photoPrev = document.getElementById('rv-photo-prev');
+  var consentEl = document.getElementById('rv-consent');
+  var tourEl = document.getElementById('rv-tour');
+  var photoData = '';
+  var photoBusy = false;
+  function showPrev(url){
+    if (!url) { photoPrev.innerHTML = ''; return; }
+    photoPrev.innerHTML = '<img src="' + url + '" alt="" width="96" height="96">';
+  }
+  function photoReset(m){
+    photoData = ''; showPrev(''); photoEl.value = '';
+    if (m) photoMsg.textContent = m;
+  }
+  function decodeFail(){ photoBusy = false; photoReset(T.photo_fail); }
+  function processPhoto(file){
+    photoBusy = true; photoData = ''; showPrev('');
+    photoMsg.textContent = T.photo_working;
+    if (file.size > MAXRAW) { photoBusy = false; photoReset(T.photo_bigfile); return; }
+    var ty = String(file.type || '').toLowerCase();
+    var nm = String(file.name || '').toLowerCase();
+    var okType = /^image\/(jpeg|png|webp|heic|heif)$/.test(ty) || /\.(jpe?g|png|webp|heic|heif)$/.test(nm);
+    if (!okType) { photoBusy = false; photoReset(T.photo_type); return; }
+    var url = URL.createObjectURL(file);
+    var img = new Image();
+    img.onload = function(){
+      try {
+        var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+        if (!w || !h) { URL.revokeObjectURL(url); decodeFail(); return; }
+        var scale = Math.min(1, 1200 / w);
+        var cw = Math.max(1, Math.round(w * scale)), ch = Math.max(1, Math.round(h * scale));
+        var c = document.createElement('canvas');
+        c.width = cw; c.height = ch;
+        c.getContext('2d').drawImage(img, 0, 0, cw, ch);
+        URL.revokeObjectURL(url);
+        var q = 0.82;
+        (function attempt(){
+          c.toBlob(function(blob){
+            if (!blob) { decodeFail(); return; }
+            if (blob.size > 200 * 1024 && q > 0.42) { q -= 0.12; attempt(); return; }
+            if (blob.size > 200 * 1024) { photoBusy = false; photoReset(T.photo_big); return; }
+            var fr = new FileReader();
+            fr.onload = function(){
+              photoData = String(fr.result);
+              showPrev(photoData);
+              photoMsg.textContent = T.photo_ok.replace('{kb}', Math.round(blob.size / 1024));
+              photoBusy = false;
+            };
+            fr.onerror = function(){ decodeFail(); };
+            fr.readAsDataURL(blob);
+          }, 'image/webp', q);
+        })();
+      } catch (err) { URL.revokeObjectURL(url); decodeFail(); }
+    };
+    img.onerror = function(){ URL.revokeObjectURL(url); decodeFail(); };
+    img.src = url;
+  }
+  photoEl.addEventListener('change', function(){
+    var f = photoEl.files && photoEl.files[0];
+    if (!f) { photoBusy = false; photoReset(T.photo_hint); return; }
+    processPhoto(f);
+  });
+  function done(m){ btn.disabled = false; btn.textContent = T.submit; msg.textContent = m; }
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var comment = document.getElementById('rv-comment').value.trim();
+    var name = document.getElementById('rv-name').value.trim();
+    var hp = document.getElementById('rv-web').value;
+    if (!rating) { msg.textContent = T.need_rating; return; }
+    if (comment.length < 4) { msg.textContent = T.too_short; return; }
+    if (comment.length > LIMIT) { msg.textContent = T.too_long; return; }
+    if (!tourEl.value) { msg.textContent = T.need_tour; return; }
+    if (!consentEl.checked) { msg.textContent = T.need_consent; return; }
+    if (photoBusy) { msg.textContent = T.photo_wait; return; }
+    btn.disabled = true; btn.textContent = T.sending; msg.textContent = '';
+    comment = comment.replace(/https?:\/\/\S+/gi, "").replace(/www\.\S+/gi, "").replace(/\b[a-z0-9-]+\.(com|cn|net|org|top|xyz)\b\S*/gi, "").replace(/\s{2,}/g, " ").trim();
+    var payload = {
+      name: name, rating: rating, comment: comment, tour: tourEl.value,
+      consent: true, website: hp, photo: photoData || ''
+    };
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = setTimeout(function(){ if (ctrl) { try { ctrl.abort(); } catch (e) {} } }, 8000);
+    fetch(API, {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify(payload),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function(r){ return r.json().then(function(d){ return {ok: r.ok, d: d}; }); })
+      .then(function(res){
+        clearTimeout(timer);
+        var er = (res.d && res.d.error) || '';
+        if (res.ok && res.d && res.d.ok) {
+          done(T.sent);
+          load();
+          form.reset(); setRating(0); updateChars();
+          photoBusy = false; photoReset(T.photo_hint);
+        } else if (er === 'rate') { done(T.rate); }
+        else if (er === 'long') { done(T.too_long); }
+        else if (er === 'short') { done(T.too_short); }
+        else if (er === 'photo_type') { done(T.photo_type); }
+        else if (er === 'photo_big') { done(T.photo_big); }
+        else if (er === 'consent') { done(T.need_consent); }
+        else if (er === 'tour') { done(T.need_tour); }
+        else { done(T.fail); }
+      })
+      .catch(function(){ clearTimeout(timer); done(T.fail); });
+  });
+  load();
+})();
+
+</script>
+</body>
+</html>
