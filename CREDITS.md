@@ -38,5 +38,9 @@ he has confirmed ownership of each.
 | images/cars/hiace-airport.webp | His Toyota Hiace at Cairo airport with guests and luggage | Home and services airport cards, car hub, Egypt and Cairo car pages |
 | images/cars/interior.webp | Inside the Hiace, seats and aisle | Car hub, small photo under the fleet shots |
 | images/hero/petra-treasury.webp | The Treasury at Petra, framed by the rock arch, taken by him | Petra day trip page, Chinese and English, under the title |
+| images/hero/glass-boat.webp | Snorkellers with a life ring on the surface, during the glass boat trip | Glass boat page, Chinese and English, page hero |
+| images/hero/glass-child.webp | A child at the glass window, watching the diver | Glass boat page, Chinese and English, photo section |
+| images/hero/glass-inside.webp | The glass hull seen from underwater, guests at the windows | Glass boat page, Chinese and English, photo section |
+| images/hero/glass-snorkel.webp | Snorkellers in the water, seen from the deck | Glass boat page, Chinese and English, photo section |
 
 If any of these is replaced, update this table in the same commit.
