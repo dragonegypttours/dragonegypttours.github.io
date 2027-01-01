@@ -37,6 +37,6 @@ he has confirmed ownership of each.
 | --- | --- | --- |
 | images/cars/hiace-airport.webp | His Toyota Hiace at Cairo airport with guests and luggage | Home and services airport cards, car hub, Egypt and Cairo car pages |
 | images/cars/interior.webp | Inside the Hiace, seats and aisle | Car hub, small photo under the fleet shots |
-| images/hero/petra-hero-his.webp | The Treasury at Petra, framed by the rock arch, taken by him | Petra day trip page, Chinese and English, as the page hero |
+| images/hero/petra-treasury.webp | The Treasury at Petra, framed by the rock arch, taken by him | Petra day trip page, Chinese and English, under the title |
 
 If any of these is replaced, update this table in the same commit.
