@@ -22,7 +22,6 @@ material and carry his own rights.
 | images/stock/sphinx-giza.webp | Denitsa Kireva | https://www.pexels.com/photo/15272091/ | Pexels License | Home page: places strip, the Sphinx |
 | images/stock/giza-pyramids-wide.webp | Matheus De Moraes Gugelmim | https://www.pexels.com/photo/20284254/ | Pexels License | Home page: places strip, Giza pyramids |
 | images/places/saqqara.64c1b9c0.webp | Hugo | https://www.pexels.com/photo/10998833/ | Pexels License | Home page: places strip, Saqqara (Step Pyramid of Djoser). New photo 2 Jan 2027, same file name |
-| images/hero/abu-simbel-hero.562f88b8.webp | AXP Photography | https://www.pexels.com/photo/18991590/ | Pexels License | Abu Simbel page hero, home and services cards. New photo 2 Jan 2027, same file name |
 
 Every entry above was checked against its own Pexels page: the page states the licence as
 "Free", the photographer name is the one shown on the page, and the photo's subject matches
