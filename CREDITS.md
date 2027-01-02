@@ -10,7 +10,8 @@ material and carry his own rights.
 
 | File in repo | Photographer | Source page | Licence | Used on |
 | --- | --- | --- | --- | --- |
-| images/stock/hero-giza-sunset.webp | Sefa Demirtaş | https://www.pexels.com/photo/38290618/ | Pexels License | Home page hero (zh + en) |
+| images/stock/hero-giza-sunset-2027.webp | Sefa Demirtaş | https://www.pexels.com/photo/38290619/ | Pexels License | Home page hero, Chinese and English (since 2 Jan 2027) |
+| images/stock/hero-giza-sunset.webp | Sefa Demirtaş | https://www.pexels.com/photo/38290618/ | Pexels License | Retired 2 Jan 2027, replaced by hero-giza-sunset-2027.webp |
 | images/stock/airport-terminal.webp | Mochammad Algi | https://www.pexels.com/photo/4461192/ | Pexels License | Home and Tours card: airport meet & greet |
 | images/stock/group-tour-guide.webp | Bengz S | https://www.pexels.com/photo/33408741/ | Pexels License | Group tours page (photo under the intro) |
 | images/stock/alexandria-qaitbay.webp | Muhammed Fatih Beki | https://www.pexels.com/photo/36876676/ | Pexels License | Tours card: Alexandria full day |
