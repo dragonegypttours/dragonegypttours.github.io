@@ -1,9 +1,11 @@
 # Image credits / 图片版权
 
-Stock photographs used on dragonegypttours.com. All files here are from Pexels under the
-Pexels License (https://www.pexels.com/license/): free to use, including commercially,
-no attribution required. We credit the photographer anyway, and the licence is recorded
-so the position is auditable.
+Photographs used on dragonegypttours.com. Most are from Pexels under the Pexels License
+(https://www.pexels.com/license/): free to use, including commercially, no attribution
+required; we credit the photographer anyway. The two Alexandria ancient-site photos marked
+Wikimedia Commons below are CC BY-SA 4.0, which does require the credit shown and the same
+licence for the cropped versions we serve. The licence column says which is which, so the
+position is auditable.
 
 Photos taken by Mahmoud Mansour and his guests are NOT listed here; those are his own
 material and carry his own rights.
@@ -24,7 +26,9 @@ material and carry his own rights.
 | images/places/saqqara.64c1b9c0.webp | Hugo | https://www.pexels.com/photo/10998833/ | Pexels License | Home page: places strip, Saqqara (Step Pyramid of Djoser). New photo 2 Jan 2027, same file name |
 | images/tours/alex-qaitbay-2027.webp | Muhammed Fatih Beki | https://www.pexels.com/photo/36876683/ | Pexels License | Alexandria day trip: Citadel of Qaitbay, first gallery photo |
 | images/tours/alex-library-inside-2027.webp | Diego F. Parra | https://www.pexels.com/photo/15238618/ | Pexels License | Alexandria day trip: reading room of the Bibliotheca Alexandrina |
-| images/tours/alex-library-outside-2027.webp | AbdRAhman Abubakar | https://www.pexels.com/photo/16714089/ | Pexels License | Alexandria day trip: the Bibliotheca Alexandrina seen from the water (the Pexels title on this one is generic, 'a boat in a summer resort in Egypt'; the building is the Bibliotheca) |
+| images/tours/alex-sea-2027.webp | Moaz Ahmed Kamel | https://www.pexels.com/photo/25323262/ | Pexels License | Alexandria day trip: the Mediterranean beach and corniche |
+| images/tours/alex-pompey-2027.webp | Daniel Mayer | https://commons.wikimedia.org/wiki/File:Alexandria_-_Pompey%27s_Pillar_with_sphinx.JPG | CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/) | Alexandria day trip: Pompey's Pillar with the sphinx. Wikimedia Commons, cropped and resized |
+| images/tours/alex-catacombs-2027.webp | Clemens Schmillen | https://commons.wikimedia.org/wiki/File:CatacombsKomElShoqafa2.jpg | CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/) | Alexandria day trip: entrance to the Catacombs of Kom el-Shoqafa. Wikimedia Commons, cropped and resized |
 
 Every entry above was checked against its own Pexels page: the page states the licence as
 "Free", the photographer name is the one shown on the page, and the photo's subject matches
