@@ -2,10 +2,11 @@
 
 Photographs used on dragonegypttours.com. Most are from Pexels under the Pexels License
 (https://www.pexels.com/license/): free to use, including commercially, no attribution
-required; we credit the photographer anyway. The two Alexandria ancient-site photos marked
-Wikimedia Commons below are CC BY-SA 4.0, which does require the credit shown and the same
-licence for the cropped versions we serve. The licence column says which is which, so the
-position is auditable.
+required; we credit the photographer anyway. The photos marked Wikimedia Commons below (two
+from Alexandria, five from Saqqara, Memphis and Dahshur) carry the licence named in their row:
+CC BY, CC BY-SA or public domain. CC BY-SA requires the credit shown and the same licence for
+the cropped versions we serve; CC BY requires the credit. The licence column says which is
+which, so the position is auditable.
 
 Photos taken by Mahmoud Mansour and his guests are NOT listed here; those are his own
 material and carry his own rights.
@@ -29,6 +30,11 @@ material and carry his own rights.
 | images/tours/alex-sea-2027.webp | Moaz Ahmed Kamel | https://www.pexels.com/photo/25323262/ | Pexels License | Alexandria day trip: the Mediterranean beach and corniche |
 | images/tours/alex-pompey-2027.webp | Daniel Mayer | https://commons.wikimedia.org/wiki/File:Alexandria_-_Pompey%27s_Pillar_with_sphinx.JPG | CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/) | Alexandria day trip: Pompey's Pillar with the sphinx. Wikimedia Commons, cropped and resized |
 | images/tours/alex-catacombs-2027.webp | Clemens Schmillen | https://commons.wikimedia.org/wiki/File:CatacombsKomElShoqafa2.jpg | CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/) | Alexandria day trip: entrance to the Catacombs of Kom el-Shoqafa. Wikimedia Commons, cropped and resized |
+| images/tours/sqm-step-pyramid-2027.webp | Olaf Tausch | https://commons.wikimedia.org/wiki/File:Sakkara_01.jpg | CC BY 3.0 (https://creativecommons.org/licenses/by/3.0) | Saqqara, Memphis and Dahshur day trip: the Step Pyramid of Djoser, first gallery photo. Wikimedia Commons, cropped and resized |
+| images/tours/sqm-memphis-ramses-2027.webp | 𐰇𐱅𐰚𐰤 | https://commons.wikimedia.org/wiki/File:II._Ramses_Heykeli,_Memfis.jpg | CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/) | Saqqara, Memphis and Dahshur day trip: the colossus of Ramses II at the Memphis open-air museum. Wikimedia Commons, cropped and resized |
+| images/tours/sqm-bent-pyramid-2027.webp | lienyuan lee | https://commons.wikimedia.org/wiki/File:Bent_Pyramid_%E6%9B%B2%E6%8A%98%E9%87%91%E5%AD%97%E5%A1%94_-_panoramio.jpg | CC BY 3.0 (https://creativecommons.org/licenses/by/3.0) | Saqqara, Memphis and Dahshur day trip: the Bent Pyramid at Dahshur. Wikimedia Commons, cropped and resized |
+| images/tours/sqm-red-pyramid-2027.webp | Olaf Tausch | https://commons.wikimedia.org/wiki/File:Rote_Pyramide_(Dahschur)_04.jpg | CC BY 3.0 (https://creativecommons.org/licenses/by/3.0) | Saqqara, Memphis and Dahshur day trip: the Red Pyramid at Dahshur. Wikimedia Commons, cropped and resized |
+| images/tours/sqm-djoser-wide-2027.webp | Jorge Láscar | https://commons.wikimedia.org/wiki/File:Pyramid_of_Djoser_(Step_Pyramid)_(14613620207).jpg | CC BY 2.0 (https://creativecommons.org/licenses/by/2.0) | Saqqara, Memphis and Dahshur day trip: the Step Pyramid and the desert around it. Wikimedia Commons, cropped and resized |
 
 Every entry above was checked against its own Pexels page: the page states the licence as
 "Free", the photographer name is the one shown on the page, and the photo's subject matches
