@@ -22,6 +22,9 @@ material and carry his own rights.
 | images/stock/sphinx-giza.webp | Denitsa Kireva | https://www.pexels.com/photo/15272091/ | Pexels License | Home page: places strip, the Sphinx |
 | images/stock/giza-pyramids-wide.webp | Matheus De Moraes Gugelmim | https://www.pexels.com/photo/20284254/ | Pexels License | Home page: places strip, Giza pyramids |
 | images/places/saqqara.64c1b9c0.webp | Hugo | https://www.pexels.com/photo/10998833/ | Pexels License | Home page: places strip, Saqqara (Step Pyramid of Djoser). New photo 2 Jan 2027, same file name |
+| images/tours/alex-qaitbay-2027.webp | Muhammed Fatih Beki | https://www.pexels.com/photo/36876683/ | Pexels License | Alexandria day trip: Citadel of Qaitbay, first gallery photo |
+| images/tours/alex-library-inside-2027.webp | Diego F. Parra | https://www.pexels.com/photo/15238618/ | Pexels License | Alexandria day trip: reading room of the Bibliotheca Alexandrina |
+| images/tours/alex-library-outside-2027.webp | AbdRAhman Abubakar | https://www.pexels.com/photo/16714089/ | Pexels License | Alexandria day trip: the Bibliotheca Alexandrina seen from the water (the Pexels title on this one is generic, 'a boat in a summer resort in Egypt'; the building is the Bibliotheca) |
 
 Every entry above was checked against its own Pexels page: the page states the licence as
 "Free", the photographer name is the one shown on the page, and the photo's subject matches
